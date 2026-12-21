@@ -9,6 +9,14 @@
 - **Resizing a box keeps its lines in place**: each line end stays where it is and only moves with the side it sits on.
 - **Layers from −1000 to 1000**: 0 is still the default; negative layers go underneath (Properties → Layer, right-click → Move layer −1, Code panel `layer=-5`).
 - **Boxes with no fill are hollow**: only the outline can be clicked, so shapes and lines inside stay clickable.
+- **Security hardening** (reviewed for 2.2):
+  - Diagram files are treated as untrusted: every field is checked when a file opens, ids are cleaned, and nothing in a file can inject markup or script (tested with crafted files).
+  - The app's own script is pinned by its SHA-256 in the Content-Security-Policy (Windows app and website), so injected inline handlers can never run; every network request stays blocked.
+  - The Windows app's local page server answers only `GET /` from `127.0.0.1:<port>` (other hosts, paths and methods are refused, which stops DNS-rebinding tricks), with timeouts and header limits.
+  - The settings file accepts only valid JSON up to 4 MB. The exe runs as the normal user (asInvoker) and never asks for admin rights.
+  - Files or links dropped outside the canvas can no longer navigate the window away from the app.
+  - On close the app stops its local server, releases WebView2 and exits immediately, so no sUML thread or socket is left running.
+  - Memory: undo history is capped at about 24 MB per diagram, and a dialog opened over another one now cancels the old one instead of leaving it waiting in memory.
 - **Fix**: a line to a block drawn on a bigger block (a "system" block) goes straight in instead of round to the far side.
 
 ## Version 2.1

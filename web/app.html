@@ -1768,7 +1768,11 @@ function renderEmpty() {
 
 /* ================= history & persistence ================= */
 const snapshot = () => JSON.stringify({ title: doc.title, nodes: doc.nodes, edges: doc.edges, ink: doc.ink || [], comments: doc.comments || [], paths: doc.paths || [] });
-function pushUndo(s) { undoStack.push(s || snapshot()); if (undoStack.length > 200) undoStack.shift(); redoStack = []; markDirty(); updateStatus(); }
+// Undo keeps up to 200 steps per tab, but never more than ~24 MB of snapshots (diagrams with many pictures are large),
+// so memory stays bounded however long the app runs.
+const UNDO_BYTES = 24e6, stackBytes = st => st.reduce((t, x) => t + x.length * 2, 0);
+function trimUndo() { let b = stackBytes(undoStack); while (undoStack.length > 1 && (undoStack.length > 200 || b > UNDO_BYTES)) b -= undoStack.shift().length * 2; }
+function pushUndo(s) { undoStack.push(s || snapshot()); trimUndo(); redoStack = []; markDirty(); updateStatus(); }
 function markDirty() { const t = curTab(); if (t && !t.dirty) { t.dirty = true; renderTabs(); } }
 function restore(s) {
   const o = JSON.parse(s); doc.nodes = o.nodes; doc.edges = o.edges; doc.ink = o.ink || []; doc.comments = o.comments || []; doc.paths = o.paths || []; if (selC && !cById(selC)) { selC = null; cmtDraw = false; } doc.title = o.title || doc.title; $('#title').value = doc.title;
@@ -1841,11 +1845,15 @@ function renderTabs() {
   bar.append(el('button', { class: 'tab add', type: 'button', title: 'New diagram tab', onclick: () => openTab(null, { reuse: false }) }, '+'));
   bar.append(el('span', { class: 'tabcount' }, tabs.length + (tabs.length === 1 ? ' diagram' : ' diagrams') + ' open'));
 }
+let modalDone = null;   // a new question cancels one still open, so no caller is left waiting forever
 function modal({ title, body, buttons }) {
+  if (modalDone) modalDone(buttons && buttons[0] ? null : null, true);
   return new Promise(res => {
     const m = $('#modal'); m.innerHTML = ''; m.hidden = false;
     const row = el('div', { class: 'mbtns' });
-    const done = v => { document.removeEventListener('keydown', onKey, true); m.hidden = true; m.innerHTML = ''; res(v); };
+    let over = false;
+    const done = (v, replaced) => { if (over) return; over = true; if (modalDone === done) modalDone = null; document.removeEventListener('keydown', onKey, true); if (!replaced) { m.hidden = true; m.innerHTML = ''; } res(v); };
+    modalDone = done;
     const onKey = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); done(buttons[0].value); } };
     for (const b of buttons) row.append(el('button', { class: 'b' + (b.primary ? ' primary' : '') + (b.danger ? ' danger' : ''), type: 'button', onclick: () => done(b.value) }, b.label));
     m.append(el('div', { class: 'mbox', role: 'dialog' }, el('h3', {}, title), el('p', {}, body), row));
@@ -1855,9 +1863,63 @@ function modal({ title, body, buttons }) {
 }
 
 function cleanAlign(o) { if (!['l', 'r'].includes(o.ha)) delete o.ha; if (!['t', 'b'].includes(o.va)) delete o.va; }
+// Files are untrusted: every field is checked or replaced by a safe default, so a damaged or crafted file can neither
+// break the drawing nor inject markup (all text is also escaped when drawn).
+const NUM = (v, d, lo, hi) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+const SIDE_OK = new Set(['auto', 'top', 'right', 'bottom', 'left', 'center', 'pt']), HEAD_OK = new Set(HEADS.map(h => h[0])), DASH_OK = [false, 'dash', 'dot'];
+function cleanNode(o) {
+  const d = defaults(o.type);
+  o.x = NUM(o.x, 0, -1e6, 1e6); o.y = NUM(o.y, 0, -1e6, 1e6); o.w = NUM(o.w, d.w || 120, 1, 1e5); o.h = NUM(o.h, d.h || 60, 1, 1e5);
+  for (const k of ['text', 'attrs', 'methods']) if (o[k] !== undefined) o[k] = String(o[k] == null ? '' : o[k]).slice(0, 20000);
+  o.fill = isHex(o.fill) || o.fill === 'transparent' ? o.fill : d.fill; o.stroke = isHex(o.stroke) ? o.stroke : d.stroke; o.color = isHex(o.color) ? o.color : d.color;
+  o.fs = NUM(o.fs, d.fs || 13, 6, 96);
+  if (o.layer !== undefined) o.layer = Math.round(NUM(o.layer, 0, -1000, 1000));
+  if (!DASH_OK.includes(o.dash)) o.dash = false;
+  if (o.mark !== undefined && !(MARKS.some(x => x[0] === o.mark) || /^n\d+$/.test(String(o.mark)))) delete o.mark;
+  if (o.flow !== undefined) { const f = Math.round(+o.flow); if (f >= 1 && f <= 99) o.flow = f; else delete o.flow; }
+  if (o.flowPos !== undefined && !/^(tl|tr|bl|br)$/.test(String(o.flowPos))) delete o.flowPos;
+  if (o.who !== undefined && o.who !== 'actor') delete o.who;
+  if (o.group !== undefined && !/^[A-Za-z0-9_-]{1,40}$/.test(String(o.group))) delete o.group;
+  if (o.hdr !== undefined) o.hdr = NUM(o.hdr, 40, 10, 200);
+  if (o.ratio !== undefined) o.ratio = NUM(o.ratio, 1, .001, 1000);
+  if (o.type === 'pool') o.lanes = (Array.isArray(o.lanes) ? o.lanes : ['Lane']).slice(0, 100).map(l => typeof l === 'object' && l ? Object.assign({}, l, { text: String(l.text || ''), size: NUM(l.size, 100, 10, 1e5) }) : String(l));
+  return o;
+}
+function cleanEdge(o) {
+  for (const k of ['fromSide', 'toSide']) if (o[k] !== undefined && !SIDE_OK.has(o[k])) delete o[k];
+  for (const k of ['fromAt', 'toAt']) if (o[k] !== undefined) { const a = o[k]; if (a && isFinite(a.u) && isFinite(a.v)) o[k] = { u: NUM(a.u, .5, -1, 2), v: NUM(a.v, .5, -1, 2) }; else delete o[k]; }
+  if ((o.fromSide === 'pt' && !o.fromAt) ) delete o.fromSide; if (o.toSide === 'pt' && !o.toAt) delete o.toSide;
+  if (!HEAD_OK.has(o.head)) o.head = 'none'; if (!HEAD_OK.has(o.tail)) o.tail = 'none';
+  if (!['straight', 'ortho'].includes(o.route)) o.route = 'straight';
+  if (!DASH_OK.includes(o.dash)) o.dash = false;
+  o.label = String(o.label == null ? '' : o.label).slice(0, 20000);
+  if (o.color !== undefined && !isHex(o.color)) delete o.color;
+  if (o.width !== undefined) { const w = +o.width; if (!(w > 0 && w <= 12)) delete o.width; }
+  if (o.layer !== undefined) o.layer = Math.round(NUM(o.layer, 0, -1000, 1000));
+  for (const k of ['p1', 'p2']) if (o[k] !== undefined && o[k] !== null) { const q = o[k]; if (q && isFinite(q.x) && isFinite(q.y)) o[k] = { x: +q.x, y: +q.y }; else delete o[k]; }
+  return o;
+}
+// ids end up inside markup (data-id="…"), so only plain ids are kept; anything else gets a fresh id and every
+// reference to it (line ends, path stops, active scenario) follows.
+const ID_OK = v => typeof v === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(v);
+function safeIds(obj) {
+  obj = Object.assign({}, obj);
+  const map = new Map(), fix = (v, pre) => { if (ID_OK(v)) return v; const k = String(v); if (!map.has(k)) map.set(k, rid(pre)); return map.get(k); };
+  const ref = v => v == null ? v : ID_OK(v) ? v : map.get(String(v)) || null;
+  obj.nodes = (Array.isArray(obj.nodes) ? obj.nodes : []).filter(n => n && typeof n === 'object').map(n => Object.assign({}, n, { id: fix(n.id, 'n') }));
+  obj.edges = (Array.isArray(obj.edges) ? obj.edges : []).filter(e => e && typeof e === 'object').map(e => Object.assign({}, e, { id: fix(e.id, 'e'), from: ref(e.from), to: ref(e.to) }));
+  if (Array.isArray(obj.ink)) obj.ink = obj.ink.filter(k => k && typeof k === 'object').map(k => Object.assign({}, k, { id: fix(k.id, 'k') }));
+  if (Array.isArray(obj.comments)) obj.comments = obj.comments.filter(c => c && typeof c === 'object').map(c => Object.assign({}, c, { id: fix(c.id, 'c') }));
+  if (Array.isArray(obj.paths)) obj.paths = obj.paths.filter(p => p && typeof p === 'object').map(p => {
+    const scen = Array.isArray(p.scen) ? p.scen.filter(c => c && typeof c === 'object').map(c => Object.assign({}, c, { id: fix(c.id, 's'), stops: Array.isArray(c.stops) ? c.stops.map(ref).filter(Boolean) : [] })) : p.scen;
+    return Object.assign({}, p, { id: fix(p.id, 'p'), active: ref(p.active), scen });
+  });
+  return obj;
+}
 function normalize(obj) {
+  obj = safeIds(obj || {});
   const nodes = (obj.nodes || []).filter(n => n && SH[n.type] && isFinite(n.x) && isFinite(n.y))
-    .map(n => { const o = Object.assign({}, defaults(n.type), n); o.id = String(o.id || rid('n')); if (o.dash === true) o.dash = 'dash'; if (o.type === 'pool' && !Array.isArray(o.lanes)) o.lanes = ['Lane']; if ('glow' in o && !isHex(o.glow)) delete o.glow; if ('src' in o && !PIC_RE.test(String(o.src))) delete o.src; if ('ratio' in o && !(+o.ratio > 0 && +o.ratio < 100)) delete o.ratio; cleanAlign(o); if (o.group !== undefined && !/^[A-Za-z0-9_-]{1,40}$/.test(String(o.group))) delete o.group; return o; });
+    .map(n => { const o = Object.assign({}, defaults(n.type), n); o.id = String(o.id || rid('n')); if (o.dash === true) o.dash = 'dash'; if (o.type === 'pool' && !Array.isArray(o.lanes)) o.lanes = ['Lane']; if ('glow' in o && !isHex(o.glow)) delete o.glow; if ('src' in o && !PIC_RE.test(String(o.src))) delete o.src; cleanNode(o); if ('ratio' in o && !(+o.ratio > 0 && +o.ratio < 100)) delete o.ratio; cleanAlign(o); if (o.group !== undefined && !/^[A-Za-z0-9_-]{1,40}$/.test(String(o.group))) delete o.group; return o; });
   const ids = new Set(nodes.map(n => n.id));
   const okPt = q => q && isFinite(q.x) && isFinite(q.y);
   const edges = (obj.edges || []).filter(e => e && (ids.has(e.from) || okPt(e.p1)) && (ids.has(e.to) || okPt(e.p2)))
@@ -1865,7 +1927,7 @@ function normalize(obj) {
       if (!ids.has(o.from)) o.from = null; if (!ids.has(o.to)) o.to = null; if (o.dash === true) o.dash = 'dash';
       if ('glow' in o && !isHex(o.glow)) delete o.glow; cleanAlign(o); if (o.group !== undefined && !/^[A-Za-z0-9_-]{1,40}$/.test(String(o.group))) delete o.group;
       if (o.via !== undefined) { o.via = Array.isArray(o.via) ? o.via.filter(okPt).map(q => ({ x: +q.x, y: +q.y })) : []; if (!o.via.length) delete o.via; }
-      return o; });
+      return cleanEdge(o); });
   const ink = (Array.isArray(obj.ink) ? obj.ink : []).filter(k => k && Array.isArray(k.pts) && k.pts.length)
     .map(k => ({ id: String(k.id || rid('k')), pts: k.pts.filter(q => Array.isArray(q) && isFinite(q[0]) && isFinite(q[1])).map(q => [+q[0], +q[1]]), color: isHex(k.color) ? k.color : '#1f2430', width: Math.max(1, Math.min(40, +k.width || 3)), opacity: Math.max(.1, Math.min(1, +k.opacity || 1)), layer: KL(k) }))
     .filter(k => k.pts.length);
@@ -1877,7 +1939,7 @@ function normalize(obj) {
     tc: hexOr(c.tc, '#1f2430'), hl: c.hl ? hexOr(c.hl, '') : '', bg: hexOr(c.bg, '#fffbea'), done: !!c.done, hidden: !!c.hidden,
     imgs: (Array.isArray(c.imgs) ? c.imgs : []).filter(im => im && /^data:image\/(png|jpeg|webp|gif);base64,/.test(im.src || '')).map(im => ({ src: im.src, w: +im.w || 0, h: +im.h || 0 })),
     ink: (Array.isArray(c.ink) ? c.ink : []).filter(q => q && Array.isArray(q.pts)).map(q => ({ pts: q.pts.filter(v => Array.isArray(v) && isFinite(v[0]) && isFinite(v[1])).map(v => [+v[0], +v[1]]), color: isHex(q.color) ? q.color : '#dc2626', width: Math.max(1, Math.min(40, +q.width || 3)) })).filter(q => q.pts.length) }));
-  const out = { title: String(obj.title || 'Untitled diagram'), nodes, edges, ink, comments, paths: normPaths(obj.paths, ids) };
+  const out = { title: String(obj.title || 'Untitled diagram').slice(0, 300), nodes, edges, ink, comments, paths: normPaths(obj.paths, ids) };
   if (typeof obj.seqSrc === 'string') out.seqSrc = obj.seqSrc.slice(0, 200000);
   if (obj.seqAt && isFinite(obj.seqAt.x) && isFinite(obj.seqAt.y)) out.seqAt = { x: +obj.seqAt.x, y: +obj.seqAt.y };
   return out;
@@ -5371,6 +5433,10 @@ window.addEventListener('beforeunload', ev => {
   }
 })();
 })();
+// Nothing dropped outside the canvas may navigate the window away (a dropped file or link would otherwise
+// replace the app page); drops the app handles itself have already been taken care of.
+window.addEventListener('dragover', ev => ev.preventDefault());
+window.addEventListener('drop', ev => ev.preventDefault());
 </script>
 </body>
 </html>
