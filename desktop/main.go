@@ -1,3 +1,5 @@
+//go:build windows
+
 // simply handle IT UML (sUML) desktop — wraps the offline index.html in a native Windows window (WebView2).
 // The page is served only on the loopback interface (127.0.0.1); nothing is sent to the internet.
 package main
@@ -5,7 +7,6 @@ package main
 import (
 	_ "embed"
 	"net"
-	"net/http"
 	"os"
 	"path/filepath"
 	"sync"
@@ -70,14 +71,9 @@ func msg(text string) {
 
 func main() {
 	ln := listen()
-	mux := http.NewServeMux()
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Header().Set("Cache-Control", "no-store")
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'")
-		w.Write(page)
-	})
-	go http.Serve(ln, mux)
+	addr := ln.Addr().String() // always 127.0.0.1:<port>
+	srv := newServer(page, func() string { return addr })
+	go srv.Serve(ln)
 
 	dataDir := filepath.Join(os.Getenv("LOCALAPPDATA"), "sUML")
 	// Keep data from the old app name (SitUML): move its WebView2 profile and config once.
@@ -110,7 +106,6 @@ func main() {
 		msg("sUML needs the Microsoft Edge WebView2 Runtime.\n\nInstall it from:\nhttps://developer.microsoft.com/microsoft-edge/webview2/")
 		return
 	}
-	defer w.Destroy()
 	hwnd := uintptr(w.Window())
 
 	// --- settings file next to the exe (single file, overwritten on save) ---
@@ -119,9 +114,15 @@ func main() {
 		if err != nil {
 			return ""
 		}
+		if len(b) > maxConfigBytes {
+			return ""
+		}
 		return string(b)
 	})
 	_ = w.Bind("sumlSaveConfig", func(s string) string {
+		if e := validConfig(s); e != "" {
+			return e
+		}
 		p := configPath()
 		tmp := p + ".tmp"
 		if err := os.WriteFile(tmp, []byte(s), 0o644); err != nil {
@@ -178,6 +179,13 @@ func main() {
 
 	w.SetSize(1100, 700, webview2.HintMin)
 	w.SetSize(1440, 900, webview2.HintNone)
-	w.Navigate("http://" + ln.Addr().String() + "/")
+	w.Navigate("http://" + addr + "/")
 	w.Run()
+
+	// Window closed: stop the local server, release WebView2 (its browser processes end with it) and exit
+	// right away, so no thread, socket or timer of sUML is left running.
+	_ = srv.Close()
+	_ = ln.Close()
+	w.Destroy()
+	os.Exit(0)
 }

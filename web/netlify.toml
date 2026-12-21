@@ -14,6 +14,17 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer"
 
+# The editor gets a stricter policy on top: only its own script (pinned by hash) may run, so injected markup or
+# inline event handlers in a crafted diagram file can never execute. Update the hash whenever app.html changes.
+[[headers]]
+  for = "/app.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'sha256-pp3PnMYyCvU12lYXshZM4rea8gRRBGOFv8qHK2t8QT4='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+[[headers]]
+  for = "/app"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'sha256-pp3PnMYyCvU12lYXshZM4rea8gRRBGOFv8qHK2t8QT4='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
 # Short link: /app opens the editor.
 [[redirects]]
   from = "/app"

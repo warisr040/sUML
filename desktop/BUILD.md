@@ -13,3 +13,12 @@ To rebuild after editing the site:
 3. Build:
        go build -trimpath -ldflags "-s -w -H windowsgui" -o sUML.exe .
    (From Linux/macOS add: GOOS=windows GOARCH=amd64 CGO_ENABLED=0)
+
+## Security checks
+Run the server tests (they work on any OS — the window code is Windows-only):
+
+    go test .
+
+They check that the local page server answers only `GET /` for `127.0.0.1:<port>`, that the
+Content-Security-Policy pins the page's own script by SHA-256, and the settings-file limits.
+When `app.html` changes, also update the script hash for `/app.html` in `web/netlify.toml`.
