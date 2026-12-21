@@ -1,5 +1,16 @@
 # sUML (simply handle IT UML) — release notes
 
+## Version 2.2
+- **Sequence writer**: Shapes → Sequence → *Write sequence as text…*. Type participants (`participant`, `actor`, `"Long name" as N`), messages (`A -> B` call, `A ->> B` async, `A --> B` reply, `A -> A` to itself), `activate` / `deactivate` (or `->+` / `-->-`), `note over / left of / right of`, `alt … else … end`, `opt`, `loop`, `par`, `== section ==`, `autonumber`, `title`, then **Build** (Ctrl+Enter). sUML draws lifelines, activation bars, notes and fragments; the text is saved with the diagram and can be rebuilt any time, other shapes are kept. Mistakes are listed by line.
+- **Sequence shapes**: Lifeline, Actor lifeline, Activation and Fragment (alt / loop tab). A line dropped on a lifeline attaches at that height.
+- **Free line** (Connectors): click point by point for a line at any angle (Shift = 45°); double-click or Enter finishes, Backspace removes the last point.
+- **Joints merge by themselves**: a joint dragged onto the straight line between its neighbours clicks onto it and is removed when dropped.
+- **Paste where you click**: copy, click a spot, Ctrl+V — the copy is centred there; pasting again steps down-right.
+- **Resizing a box keeps its lines in place**: each line end stays where it is and only moves with the side it sits on.
+- **Layers from −1000 to 1000**: 0 is still the default; negative layers go underneath (Properties → Layer, right-click → Move layer −1, Code panel `layer=-5`).
+- **Boxes with no fill are hollow**: only the outline can be clicked, so shapes and lines inside stay clickable.
+- **Fix**: a line to a block drawn on a bigger block (a "system" block) goes straight in instead of round to the far side.
+
 ## Version 2.1
 - **Import .uxf diagrams**: Open (Ctrl+O) or drop a `.uxf` file on the canvas. It opens in a new tab: classes keep their name / attributes / methods; use cases, actors, notes, packages, frames, states, start / end / decision / fork, components and deployment nodes get the matching sUML shape; lines keep their arrow type, dashes, labels and end counts (m1 / m2). Line ends attach where the line meets a box outline — to the small box inside a big one, never to a text box lying over the end. Big shapes that hold others go underneath with their title at the top.
 - **Smart guides** (View → Guides, on by default): while dragging, shapes line up with the edges and centres of other shapes and snap to equal gaps between two neighbours, like PowerPoint. Hold Alt to drag freely.
