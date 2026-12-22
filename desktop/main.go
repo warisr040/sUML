@@ -95,7 +95,7 @@ func main() {
 		AutoFocus: true,
 		DataPath:  dataDir,
 		WindowOptions: webview2.WindowOptions{
-			Title:  "simply handle IT UML (sUML) 2.3",
+			Title:  "simply handle IT UML (sUML) 2.4",
 			Width:  1440,
 			Height: 900,
 			IconId: 2,

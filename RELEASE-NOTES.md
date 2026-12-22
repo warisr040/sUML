@@ -1,5 +1,13 @@
 # sUML (simply handle IT UML) — release notes
 
+## Version 2.4
+- **Lifelines: text box and line sized separately**. Drag the square handles to size the text box and the round handle at the bottom for the length of the line, or type both in Properties → *Text box & line* (also for several lifelines at once).
+  - The box widens evenly on both sides, so the line and its messages stay in place. The box stops above the first message and the line can't get shorter than the last one.
+  - Sizes set by hand are kept when the sequence is built again from its text. The actor figure grows with its box.
+- **Line-end markers**: hover or select a line to see its ends. A dot in the theme's colour is connected to a shape, a white dot is loose. They never appear in a snip or an exported picture.
+- **Snap position** (View, on by default): a small cross with x and y shows where a shape or line end will land while you drag, resize or draw. It shows while Snap is on.
+- Fix: long hints in the View menu stay inside the menu.
+
 ## Version 2.3
 - **New theme: Classic White** (Settings → Theme): like Basic, but with a pure white canvas, so a snip pasted into a document has no coloured background. The colour is in the menus only: a blue-to-purple top bar and light lavender panels.
   - The grid dots start switched off in this theme; View → Grid shows them again. Your grid choice comes back when you change to another theme.

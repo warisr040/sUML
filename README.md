@@ -1,4 +1,4 @@
-# sUML — simply handle IT UML · version 2.3
+# sUML — simply handle IT UML · version 2.4
 
 Offline UML / architecture diagram editor. Nothing is uploaded.
 
