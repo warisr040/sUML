@@ -1,5 +1,11 @@
 # sUML (simply handle IT UML) — release notes
 
+## Version 2.3
+- **New theme: Classic White** (Settings → Theme): like Basic, but with a pure white canvas, so a snip pasted into a document has no coloured background. The colour is in the menus only: a blue-to-purple top bar and light lavender panels.
+  - The grid dots start switched off in this theme; View → Grid shows them again. Your grid choice comes back when you change to another theme.
+  - Group boxes with the default pale tint are shown white. Colours you picked yourself stay.
+- **For builders**: text files now always keep LF line ends (`.gitattributes`). A copy checked out with Windows line ends would have been blocked by the app's own security policy.
+
 ## Version 2.2
 - **Sequence writer**: Shapes → Sequence → *Write sequence as text…*. Type participants (`participant`, `actor`, `"Long name" as N`), messages (`A -> B` call, `A ->> B` async, `A --> B` reply, `A -> A` to itself), `activate` / `deactivate` (or `->+` / `-->-`), `note over / left of / right of`, `alt … else … end`, `opt`, `loop`, `par`, `== section ==`, `autonumber`, `title`, then **Build** (Ctrl+Enter). sUML draws lifelines, activation bars, notes and fragments; the text is saved with the diagram and can be rebuilt any time, other shapes are kept. Mistakes are listed by line.
 - **Sequence shapes**: Lifeline, Actor lifeline, Activation and Fragment (alt / loop tab). A line dropped on a lifeline attaches at that height.
