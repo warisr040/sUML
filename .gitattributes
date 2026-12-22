@@ -1,0 +1,3 @@
+# app.html is pinned by a script hash (CSP). Browsers hash it with LF line ends, so a CRLF checkout
+# would block the app in the exe and on Netlify. Keep every text file LF on all machines.
+* text=auto eol=lf
