@@ -32,9 +32,9 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <h1>Software Architecture Design with Basic Design</h1>
 <p><strong>sUML (simply handle IT UML)</strong></p>
 <div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><td>Document</td><td>SUML-SAD-001, issue 1.1</td></tr>
+<tr><td>Document</td><td>SUML-SAD-001, issue 1.2</td></tr>
 <tr><td>Date</td><td>24 Dec 2026</td></tr>
-<tr><td>Software baseline</td><td>sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) plus the two defect fixes in commit <code>2c1e15e</code>, not released yet</td></tr>
+<tr><td>Software baseline</td><td>sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) plus the three defect fixes in commits <code>2c1e15e</code> and <code>eb206b8</code>, not released yet</td></tr>
 <tr><td>Author</td><td>Prepared for Pack Waris</td></tr>
 <tr><td>Status</td><td>Draft, waiting for Pack's review</td></tr>
 <tr><td>Related document</td><td><a href="software-requirement-feasibility-record.html">Software Requirement Feasibility Record</a> (FR, NFR, CON, DEF and RISK numbers)</td></tr>
@@ -176,6 +176,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <p><code>snapMark</code> finds the point for the current drag or drawing mode. <code>snapMarkSvg</code> draws a cross, a ring and the x and y values on the overlay. It shows only if Snap and Snap position are both on.</p>
 <h3 id="86-sequence-writer">8.6 Sequence writer</h3>
 <p><code>parseSeq</code> turns the text into participants, events and a list of errors. <code>buildSeq</code> calculates the layout and keeps sizes set by hand, matched by label and kind (box or actor). <code>applySeq</code> stores an undo step and replaces the old sequence objects. If there is any error, nothing changes.</p>
+<p>The writer always shows the text of the active tab. Text that is typed but not built yet is kept with its tab when the user switches (<code>seqTyped</code>). It is lost when the writer or the app is closed, because it is not part of the document until it is built.</p>
 <h3 id="87-code-panel">8.7 Code panel</h3>
 <p><code>docToCode</code> writes the diagram as text and <code>applyCode</code> applies it. Shapes keep their id and lines are matched by their ends, so attach points and joints survive. Errors are listed by line and nothing changes until they are fixed.</p>
 <h3 id="88-export-and-snip">8.8 Export and Snip</h3>
@@ -264,7 +265,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 </tbody></table></div>
 <h2 id="14-open-points">14. Open points</h2>
 <div class="tw"><table><thead><tr><th scope="col">Point</th><th scope="col">See</th></tr></thead><tbody>
-<tr><td>Release the fixes of DEF-01 and DEF-02</td><td>Record, section 7</td></tr>
+<tr><td>Release the fixes of DEF-01, DEF-02 and DEF-03</td><td>Record, section 7</td></tr>
 <tr><td>Tell the user when autosave fails</td><td class="nw">RISK-02</td></tr>
 <tr><td>Limit the routing time</td><td class="nw">RISK-01</td></tr>
 <tr><td>Put the editor tests into the repository</td><td class="nw">RISK-05</td></tr>
@@ -275,6 +276,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <div class="tw"><table><thead><tr><th scope="col">Issue</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead><tbody>
 <tr><td>1.0</td><td>24 Dec 2026</td><td>First issue, based on sUML 2.4</td></tr>
 <tr><td>1.1</td><td>24 Dec 2026</td><td>Sequence text in the file (7.2), picture copy (8.8), error handling (11); document format changed to HTML</td></tr>
+<tr><td>1.2</td><td>24 Dec 2026</td><td>Sequence writer follows the active tab (8.6)</td></tr>
 </tbody></table></div>
 </main>
 </div>
