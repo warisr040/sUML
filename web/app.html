@@ -2038,7 +2038,7 @@ function download(blob, name) {
 // Save / Save As. Uses the system Save dialog when the browser / WebView2 offers it (File System Access API);
 // otherwise falls back to a download. Save writes back to the same file once it has one.
 const FS_OK = typeof window.showSaveFilePicker === 'function';
-const docJson = () => JSON.stringify({ format: 'suml', app: 'simply handle IT UML', appVersion: APP_VERSION, version: 1, title: doc.title, savedAt: new Date().toISOString(), nodes: doc.nodes, edges: doc.edges, ink: doc.ink || [], comments: doc.comments || [], paths: doc.paths || [] }, null, 2);
+const docJson = () => JSON.stringify({ format: 'suml', app: 'simply handle IT UML', appVersion: APP_VERSION, version: 1, title: doc.title, savedAt: new Date().toISOString(), nodes: doc.nodes, edges: doc.edges, ink: doc.ink || [], comments: doc.comments || [], paths: doc.paths || [], seqSrc: doc.seqSrc, seqAt: doc.seqAt }, null, 2);   // seqSrc / seqAt: the Sequence writer's text and place, left out when there is none
 const fileName = n => { n = String(n || '').trim().replace(/[\\/:*?"<>|]+/g, '') || slug(); return /\.json$/i.test(n) ? n : n + '.suml.json'; };
 function markSaved(t, name) { if (t) { t.dirty = false; if (name) t.fname = name; renderTabs(); persistTabs(); } }
 const SAVE_TYPES = [
@@ -4814,6 +4814,13 @@ document.addEventListener('paste', ev => {
 });
 // copy / cut: mark the system clipboard so a later paste knows sUML objects are the newest; a single picture is also copied as an image
 let clipMark = '';
+// An embedded picture as a PNG blob. Decoded here, not with fetch(): the page policy (connect-src 'none') blocks fetch even for data: URLs.
+async function picPng(src) {
+  if (src.startsWith('data:image/png;')) return new Blob([Uint8Array.from(atob(src.slice(src.indexOf(',') + 1)), c => c.charCodeAt(0))], { type: 'image/png' });
+  const im = new Image(); im.src = src; await im.decode();
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+  return new Promise((ok, bad) => c.toBlob(b => b ? ok(b) : bad(new Error('PNG failed')), 'image/png'));
+}
 function onCopyEvent(ev) {
   const tg = ev.target, typing = tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable);
   if (typing || cmtMode || !(sel.nodes.size || sel.edges.size)) return;
@@ -4823,8 +4830,8 @@ function onCopyEvent(ev) {
   ev.clipboardData.setData('text/plain', clipMark);
   const pic = ns.length === 1 && !es.length && ns[0].type === 'image' && PIC_RE.test(ns[0].src || '') ? ns[0] : null;
   if (pic && navigator.clipboard && window.ClipboardItem) {
-    const png = fetch(pic.src).then(r => r.blob()).then(b => b.type === 'image/png' ? b : new Promise(ok => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); c.toBlob(ok, 'image/png'); }; im.src = pic.src; }));
-    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': png, 'text/plain': new Blob([clipMark], { type: 'text/plain' }) })]).catch(() => {}); } catch (_) {}
+    const fail = () => toast('Could not copy the picture for other apps');
+    try { navigator.clipboard.write([new ClipboardItem({ 'image/png': picPng(pic.src), 'text/plain': new Blob([clipMark], { type: 'text/plain' }) })]).catch(fail); } catch (_) { fail(); }
   }
 }
 document.addEventListener('copy', onCopyEvent);

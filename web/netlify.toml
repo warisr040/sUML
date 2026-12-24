@@ -19,11 +19,11 @@
 [[headers]]
   for = "/app.html"
   [headers.values]
-    Content-Security-Policy = "default-src 'none'; script-src 'sha256-DDSLkSFQHLwME2HkOAJdxnAb3Q1AjIY08/Fmimh4FC0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; script-src 'sha256-cHNIu01q7FQYEyzg7bBZzgFkC/mJ2BcAT/4nAX9b5P0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 [[headers]]
   for = "/app"
   [headers.values]
-    Content-Security-Policy = "default-src 'none'; script-src 'sha256-DDSLkSFQHLwME2HkOAJdxnAb3Q1AjIY08/Fmimh4FC0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; script-src 'sha256-cHNIu01q7FQYEyzg7bBZzgFkC/mJ2BcAT/4nAX9b5P0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 # Short link: /app opens the editor.
 [[redirects]]
