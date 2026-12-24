@@ -1,5 +1,10 @@
 # sUML (simply handle IT UML) — release notes
 
+## Version 2.4.2
+- **Fix: a line that ends inside a swimlane, frame or package goes straight to that point.** Before, it could run out over the top of the frame and come back in. The end also stays in place when the frame is resized. Saved diagrams with this detour are drawn correctly when you open them.
+- **Arrow keys follow the snap grid**: with Snap on, an arrow key moves shapes and lines to the next snap line (¼, ½ or 1 grid, as set in View). Several selected objects move together: the first one lands on the grid and the others keep their distance to it.
+  - Shift + arrow now moves 1 px while Snap is on. With Snap off nothing changes: 1 px, or one grid step with Shift.
+
 ## Version 2.4.1
 - **Fix: the sequence text is saved in the file.** After you open a saved diagram, the Sequence writer shows its text again, ready to edit and rebuild. Files saved with 2.2 to 2.4 still open, but they don't contain the text.
 - **Fix: a copied picture can be pasted into other apps**, for example Word. Select one picture and press Ctrl+C. If the picture can't be copied, sUML now says so.

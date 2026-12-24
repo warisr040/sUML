@@ -32,9 +32,9 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <h1>Software Requirement Feasibility Record</h1>
 <p><strong>sUML (simply handle IT UML)</strong></p>
 <div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><td>Document</td><td>SUML-SRFR-001, issue 1.3</td></tr>
+<tr><td>Document</td><td>SUML-SRFR-001, issue 1.4</td></tr>
 <tr><td>Date</td><td>24 Dec 2026</td></tr>
-<tr><td>Software baseline</td><td>sUML 2.4.1 = sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) with the three defect fixes of 2.4.1 (commits <code>2c1e15e</code> and <code>eb206b8</code>)</td></tr>
+<tr><td>Software baseline</td><td>sUML 2.4.2 = sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) with the changes of 2.4.1 (tag <code>v2.4.1</code>) and 2.4.2 (commit <code>5f00bd2</code>)</td></tr>
 <tr><td>Author</td><td>Prepared for Pack Waris</td></tr>
 <tr><td>Status</td><td>Draft, waiting for Pack's review</td></tr>
 <tr><td>Related document</td><td><a href="software-architecture-and-basic-design.html">Software Architecture Design with Basic Design</a></td></tr>
@@ -46,7 +46,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td><span class="v lim">Feasible with limits</span></td><td>8</td><td>FR-03, FR-13, FR-14, FR-16, FR-17, NFR-04, NFR-05, NFR-09</td></tr>
 <tr><td><span class="v no">Not feasible within the product rules</span></td><td>3</td><td>see section 6</td></tr>
 </tbody></table></div>
-<p>Three defects were found in 2.4 while writing this record (FR-05 and FR-15). All are fixed in 2.4.1 (section 7).</p>
+<p>Four defects were found in 2.4 (FR-03, FR-05 and FR-15). Three are fixed in 2.4.1 and one in 2.4.2 (section 7).</p>
 <h2 id="2-how-to-read-this-record">2. How to read this record</h2>
 <p>This record was written after the software existed. The requirements were collected from the release notes, the manual and the 2.4 source code, so for most of them feasibility is shown by a working implementation and not by a forecast.</p>
 <p><strong>Verdicts</strong></p>
@@ -57,7 +57,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 </tbody></table></div>
 <p><strong>Evidence</strong></p>
 <div class="tw"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><td>T</td><td>Tested between 22 and 24 Dec 2026, on 2.4 or 2.4.1</td></tr>
+<tr><td>T</td><td>Tested between 22 and 24 Dec 2026, on 2.4, 2.4.1 or 2.4.2</td></tr>
 <tr><td>C</td><td>Confirmed by reading the 2.4 code, not tested again for this record</td></tr>
 </tbody></table></div>
 <h2 id="3-constraints">3. Constraints</h2>
@@ -72,12 +72,12 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Requirement: sUML shall…</th><th scope="col">Since</th><th scope="col">Verdict</th><th scope="col">Basis and limits</th><th scope="col">Evidence</th></tr></thead><tbody>
 <tr><td class="nw">FR-01</td><td>offer shapes for general, flowchart, architecture, use case, dataflow, activity, class, sequence and swimlane diagrams</td><td>1.0, sequence 2.2</td><td><span class="v ok">Feasible</span></td><td>30 shape types drawn as SVG</td><td>T: used for the diagrams in <code>docs/diagrams</code>; not every shape</td></tr>
 <tr><td class="nw">FR-02</td><td>connect shapes with UML line styles, straight or at right angles, with bends the user can place</td><td>1.0</td><td><span class="v ok">Feasible</span></td><td>10 line styles, 6 end shapes, joints, free lines</td><td>T: main styles</td></tr>
-<tr><td class="nw">FR-03</td><td>route right-angle lines around shapes automatically</td><td>1.0, 1.5, 2.0</td><td><span class="v lim">With limits</span></td><td>Shortest-path search on a sparse grid, with a cache. Slow on large, tangled diagrams (section 5.1)</td><td>T</td></tr>
+<tr><td class="nw">FR-03</td><td>route right-angle lines around shapes automatically</td><td>1.0, 1.5, 2.0</td><td><span class="v lim">With limits</span></td><td>Shortest-path search on a sparse grid, with a cache. Slow on large, tangled diagrams (section 5.1). Ends inside a swimlane or frame are correct since 2.4.2 (DEF-04)</td><td>T</td></tr>
 <tr><td class="nw">FR-04</td><td>keep line ends in place when a shape is resized</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>Ends are stored as a fraction of the shape's size and recalculated</td><td>T: lifelines</td></tr>
 <tr><td class="nw">FR-05</td><td>build a sequence diagram from text that can be edited and built again</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>The text is saved in the file. Files saved by 2.2 to 2.4 do not contain it (DEF-01, fixed in 2.4.1). Each tab has its own text (DEF-03, fixed in 2.4.1)</td><td>T</td></tr>
 <tr><td class="nw">FR-06</td><td>size the text box and the line of a lifeline separately</td><td>2.4</td><td><span class="v ok">Feasible</span></td><td>The box stops above the first message, the line at the last one</td><td>T</td></tr>
 <tr><td class="nw">FR-07</td><td>show whether a line end is connected or loose</td><td>2.4</td><td><span class="v ok">Feasible</span></td><td>Shown on hover and selection only, never in a picture</td><td>T</td></tr>
-<tr><td class="nw">FR-08</td><td>snap to a grid, show guides, and show the snap position (ON/OFF)</td><td>1.0, 2.1, 2.4</td><td><span class="v ok">Feasible</span></td><td>Grid steps of 5, 10 or 20 units</td><td>T: snap position; C: guides</td></tr>
+<tr><td class="nw">FR-08</td><td>snap to a grid with the mouse and the arrow keys, show guides, and show the snap position (ON/OFF)</td><td>1.0, 2.1, 2.4, 2.4.2</td><td><span class="v ok">Feasible</span></td><td>Grid steps of 5, 10 or 20 units</td><td>T: snap position, arrow keys; C: guides</td></tr>
 <tr><td class="nw">FR-09</td><td>align, distribute, order and tidy shapes and lines</td><td>1.0 to 2.1</td><td><span class="v ok">Feasible</span></td><td>Works on the selection</td><td>C</td></tr>
 <tr><td class="nw">FR-10</td><td>group objects and place them on layers from −1000 to 1000</td><td>1.3, 2.2</td><td><span class="v ok">Feasible</span></td><td>Pen ink has its own layers, 0 to 50</td><td>C</td></tr>
 <tr><td class="nw">FR-11</td><td>add marks, flow numbers, pen strokes, comments and path lines</td><td>1.0, 1.2</td><td><span class="v ok">Feasible</span></td><td>Stored in the same document</td><td>C</td></tr>
@@ -131,6 +131,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td class="nw">DEF-01</td><td>The sequence text is missing from saved <code>.suml.json</code> files</td><td>After saving, closing and opening the file, the shapes are there but the Sequence writer shows the example text. The manual says the text is saved with the diagram</td><td><code>docJson()</code> does not write <code>seqSrc</code> and <code>seqAt</code>. Autosave does keep them, which hides the problem until the file is opened again</td><td><code>docJson()</code> writes both fields; <code>normalize()</code> already read them</td><td><strong>Fixed</strong> in 2.4.1</td></tr>
 <tr><td class="nw">DEF-02</td><td>Copying one picture does not reach other apps</td><td>Ctrl+C on a picture, then paste in another app, does not give the picture</td><td><code>onCopyEvent()</code> uses <code>fetch()</code> on the embedded picture, which <code>connect-src 'none'</code> blocks</td><td><code>picPng()</code> decodes the embedded data without <code>fetch()</code>; the policy is unchanged. A failed copy now shows a message</td><td><strong>Fixed</strong> in 2.4.1</td></tr>
 <tr><td class="nw">DEF-03</td><td>The open Sequence writer does not follow the tab</td><td>After switching tabs or opening a file, the writer still shows the text of the first tab. Build then puts that text into the wrong diagram</td><td><code>activate()</code> did not refresh the open panel</td><td><code>activate()</code> refreshes it. Text typed but not built stays with its tab (<code>seqTyped()</code>)</td><td><strong>Fixed</strong> in 2.4.1</td></tr>
+<tr><td class="nw">DEF-04</td><td>A line that ends inside a swimlane, frame or package takes a detour</td><td>The line runs out of the frame and comes back in from above or from the side</td><td>The end was treated as if it sat on the nearest border of the frame</td><td><code>insideFrame()</code> finds such ends, and the line goes directly to the point</td><td><strong>Fixed</strong> in 2.4.2</td></tr>
 </tbody></table></div>
 <p>All were reproduced and tested again after the fix, on 24 Dec 2026. Files saved by 2.2 to 2.4 have already lost their sequence text; the fix helps only files saved with the new version.</p>
 <h2 id="8-risks">8. Risks</h2>
@@ -152,6 +153,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td>1.1</td><td>24 Dec 2026</td><td>DEF-01 and DEF-02 fixed, verdicts of FR-05 and FR-15 changed to feasible; document format changed to HTML</td></tr>
 <tr><td>1.2</td><td>24 Dec 2026</td><td>DEF-03 added and fixed</td></tr>
 <tr><td>1.3</td><td>24 Dec 2026</td><td>Baseline changed to 2.4.1</td></tr>
+<tr><td>1.4</td><td>24 Dec 2026</td><td>Baseline changed to 2.4.2: DEF-04 added and fixed, arrow keys added to FR-08</td></tr>
 </tbody></table></div>
 </main>
 </div>
