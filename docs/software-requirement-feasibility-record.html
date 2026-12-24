@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Requirement Feasibility Record — sUML</title>
+<style>
+:root{color-scheme:light;--ink:#1f2430;--mute:#5b6478;--line:#dfe3ee;--soft:#f5f6fc;--acc:#4a4fd0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1360px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line);font-size:14px}
+nav b{display:block;margin:18px 0 4px;color:var(--mute);font-weight:600}nav b:first-child{margin-top:0}
+nav a{display:block;padding:4px 0;color:var(--ink);text-decoration:none}nav a:hover,nav a:focus-visible{color:var(--acc);text-decoration:underline}
+main{padding:36px 48px 80px}main>p,main>ul,main>ol{max-width:76ch}
+h1{font-size:32px;line-height:1.2;margin:0 0 4px;text-wrap:balance}h1.part{font-size:27px;margin:64px 0 0;padding-top:24px;border-top:3px solid var(--acc)}
+h2{font-size:22px;margin:48px 0 12px;line-height:1.3}h3{font-size:17px;margin:30px 0 8px}
+a{color:var(--acc)}code{font:.88em Consolas,ui-monospace,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:14px 0 22px}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:600;white-space:nowrap}
+td:first-child{min-width:84px}.nw{white-space:nowrap}
+.v{display:inline-block;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}.ok{background:#e3f5ea;color:#17633a}.lim{background:#fff0d3;color:#7a4b00}.no{background:#fde6e6;color:#8f1d1d}
+figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:900px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:20px}main{padding:24px 20px 60px}h1{font-size:26px}}
+@media print{@page{margin:15mm}nav{display:none}.wrap{display:block}main{padding:0}body{font-size:10.5pt}table{font-size:9pt}.tw{overflow:visible}tr,figure{break-inside:avoid}h1,h2,h3{break-after:avoid}h1.part{break-before:page}th{white-space:normal}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents"><b>Contents</b><a href="#1-result-in-short">1. Result in short</a><a href="#2-how-to-read-this-record">2. How to read this record</a><a href="#3-constraints">3. Constraints</a><a href="#4-functional-requirements">4. Functional requirements</a><a href="#5-quality-requirements">5. Quality requirements</a><a href="#6-not-feasible-within-the-product-rules">6. Not feasible within the product rules</a><a href="#7-defects-found-in-24">7. Defects found in 2.4</a><a href="#8-risks">8. Risks</a><a href="#9-review">9. Review</a><a href="#10-change-history">10. Change history</a></nav>
+<main>
+<h1>Software Requirement Feasibility Record</h1>
+<p><strong>sUML (simply handle IT UML)</strong></p>
+<div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>Document</td><td>SUML-SRFR-001, issue 1.1</td></tr>
+<tr><td>Date</td><td>24 Dec 2026</td></tr>
+<tr><td>Software baseline</td><td>sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) plus the two defect fixes in commit <code>2c1e15e</code>, not released yet</td></tr>
+<tr><td>Author</td><td>Prepared for Pack Waris</td></tr>
+<tr><td>Status</td><td>Draft, waiting for Pack's review</td></tr>
+<tr><td>Related document</td><td><a href="software-architecture-and-basic-design.html">Software Architecture Design with Basic Design</a></td></tr>
+</tbody></table></div>
+<h2 id="1-result-in-short">1. Result in short</h2>
+<p>The requirements of sUML are feasible with the chosen technology: one offline HTML file, shown in a browser or in a small Windows program.</p>
+<div class="tw"><table><thead><tr><th scope="col">Verdict</th><th scope="col">Count</th><th scope="col">Requirements</th></tr></thead><tbody>
+<tr><td><span class="v ok">Feasible</span></td><td>21</td><td>all others in sections 4 and 5</td></tr>
+<tr><td><span class="v lim">Feasible with limits</span></td><td>8</td><td>FR-03, FR-13, FR-14, FR-16, FR-17, NFR-04, NFR-05, NFR-09</td></tr>
+<tr><td><span class="v no">Not feasible within the product rules</span></td><td>3</td><td>see section 6</td></tr>
+</tbody></table></div>
+<p>Two defects were found in 2.4 while writing this record (FR-05 and FR-15). Both are fixed after 2.4 and will be part of the next release (section 7).</p>
+<h2 id="2-how-to-read-this-record">2. How to read this record</h2>
+<p>This record was written after the software existed. The requirements were collected from the release notes, the manual and the 2.4 source code, so for most of them feasibility is shown by a working implementation and not by a forecast.</p>
+<p><strong>Verdicts</strong></p>
+<div class="tw"><table><thead><tr><th scope="col">Verdict</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><span class="v ok">Feasible</span></td><td>Works with no important limit</td></tr>
+<tr><td><span class="v lim">Feasible with limits</span></td><td>Works, but only up to a stated limit</td></tr>
+<tr><td><span class="v no">Not feasible</span></td><td>Conflicts with a product rule or with the platform</td></tr>
+</tbody></table></div>
+<p><strong>Evidence</strong></p>
+<div class="tw"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>T</td><td>Tested between 22 and 24 Dec 2026, on 2.4 or on the build with the two fixes</td></tr>
+<tr><td>C</td><td>Confirmed by reading the 2.4 code, not tested again for this record</td></tr>
+</tbody></table></div>
+<h2 id="3-constraints">3. Constraints</h2>
+<div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Constraint</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td class="nw">CON-01</td><td>Fully offline: no network calls, no CDN</td><td>Everything is inside one HTML file; the page policy blocks connections</td></tr>
+<tr><td class="nw">CON-02</td><td>One code base for website and Windows app</td><td><code>desktop/web_index.html</code> is an identical copy of <code>web/app.html</code></td></tr>
+<tr><td class="nw">CON-03</td><td>No framework and no build step for the editor</td><td>Plain JavaScript; the file can be read and checked directly</td></tr>
+<tr><td class="nw">CON-04</td><td>Opened and imported files are untrusted</td><td>Every field is checked before use</td></tr>
+<tr><td class="nw">CON-05</td><td>The Windows app runs as a normal user</td><td>No installer and no admin rights; settings are stored next to the exe</td></tr>
+</tbody></table></div>
+<h2 id="4-functional-requirements">4. Functional requirements</h2>
+<div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Requirement: sUML shall…</th><th scope="col">Since</th><th scope="col">Verdict</th><th scope="col">Basis and limits</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr><td class="nw">FR-01</td><td>offer shapes for general, flowchart, architecture, use case, dataflow, activity, class, sequence and swimlane diagrams</td><td>1.0, sequence 2.2</td><td><span class="v ok">Feasible</span></td><td>30 shape types drawn as SVG</td><td>T: used for the diagrams in <code>docs/diagrams</code>; not every shape</td></tr>
+<tr><td class="nw">FR-02</td><td>connect shapes with UML line styles, straight or at right angles, with bends the user can place</td><td>1.0</td><td><span class="v ok">Feasible</span></td><td>10 line styles, 6 end shapes, joints, free lines</td><td>T: main styles</td></tr>
+<tr><td class="nw">FR-03</td><td>route right-angle lines around shapes automatically</td><td>1.0, 1.5, 2.0</td><td><span class="v lim">With limits</span></td><td>Shortest-path search on a sparse grid, with a cache. Slow on large, tangled diagrams (section 5.1)</td><td>T</td></tr>
+<tr><td class="nw">FR-04</td><td>keep line ends in place when a shape is resized</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>Ends are stored as a fraction of the shape's size and recalculated</td><td>T: lifelines</td></tr>
+<tr><td class="nw">FR-05</td><td>build a sequence diagram from text that can be edited and built again</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>The text is saved in the file. Files saved by 2.2 to 2.4 do not contain it (DEF-01, fixed after 2.4)</td><td>T</td></tr>
+<tr><td class="nw">FR-06</td><td>size the text box and the line of a lifeline separately</td><td>2.4</td><td><span class="v ok">Feasible</span></td><td>The box stops above the first message, the line at the last one</td><td>T</td></tr>
+<tr><td class="nw">FR-07</td><td>show whether a line end is connected or loose</td><td>2.4</td><td><span class="v ok">Feasible</span></td><td>Shown on hover and selection only, never in a picture</td><td>T</td></tr>
+<tr><td class="nw">FR-08</td><td>snap to a grid, show guides, and show the snap position (ON/OFF)</td><td>1.0, 2.1, 2.4</td><td><span class="v ok">Feasible</span></td><td>Grid steps of 5, 10 or 20 units</td><td>T: snap position; C: guides</td></tr>
+<tr><td class="nw">FR-09</td><td>align, distribute, order and tidy shapes and lines</td><td>1.0 to 2.1</td><td><span class="v ok">Feasible</span></td><td>Works on the selection</td><td>C</td></tr>
+<tr><td class="nw">FR-10</td><td>group objects and place them on layers from −1000 to 1000</td><td>1.3, 2.2</td><td><span class="v ok">Feasible</span></td><td>Pen ink has its own layers, 0 to 50</td><td>C</td></tr>
+<tr><td class="nw">FR-11</td><td>add marks, flow numbers, pen strokes, comments and path lines</td><td>1.0, 1.2</td><td><span class="v ok">Feasible</span></td><td>Stored in the same document</td><td>C</td></tr>
+<tr><td class="nw">FR-12</td><td>work on several diagrams in tabs, with undo and redo</td><td>1.0</td><td><span class="v ok">Feasible</span></td><td>Up to 200 undo steps and about 24 MB for each diagram; a warning from the 11th tab</td><td>T: tabs and undo</td></tr>
+<tr><td class="nw">FR-13</td><td>save, open and autosave diagrams</td><td>1.0</td><td><span class="v lim">With limits</span></td><td>Needs the system file dialog, otherwise it falls back to a download. Autosave is limited by browser storage (RISK-02)</td><td>T</td></tr>
+<tr><td class="nw">FR-14</td><td>copy an area of the canvas to the clipboard and save SVG or PNG</td><td>1.0, 1.4</td><td><span class="v lim">With limits</span></td><td>Clipboard access depends on the browser; a Save button is offered instead. The longer side of a PNG is limited to 12,000 px</td><td>T: SVG and snip; C: PNG limit</td></tr>
+<tr><td class="nw">FR-15</td><td>place pictures on the canvas and copy them to other apps</td><td>1.5</td><td><span class="v ok">Feasible</span></td><td>One picture at a time is copied as a PNG in its original size. Not possible in 2.4 (DEF-02, fixed after 2.4)</td><td>T: copying PNG, JPEG and WebP, and pasting into Word; C: placing</td></tr>
+<tr><td class="nw">FR-16</td><td>import .uxf diagrams</td><td>2.1</td><td><span class="v lim">With limits</span></td><td>One way only. Unknown items are skipped and counted for the user</td><td>C</td></tr>
+<tr><td class="nw">FR-17</td><td>show and edit the diagram as text (Code panel)</td><td>1.1</td><td><span class="v lim">With limits</span></td><td>Covers shapes and connected lines. Comments, ink and path lines are not part of the text</td><td>C</td></tr>
+<tr><td class="nw">FR-18</td><td>offer colour themes, including a pure white canvas</td><td>1.0, 2.3</td><td><span class="v ok">Feasible</span></td><td>Six themes; the user's own colours stay in the file</td><td>T</td></tr>
+<tr><td class="nw">FR-19</td><td>remember settings, favourites and shortcut slots</td><td>1.0</td><td><span class="v ok">Feasible</span></td><td><code>sUML.config.json</code> next to the exe, or browser storage</td><td>T: settings</td></tr>
+</tbody></table></div>
+<h2 id="5-quality-requirements">5. Quality requirements</h2>
+<div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Requirement: sUML shall…</th><th scope="col">Verdict</th><th scope="col">Basis and limits</th><th scope="col">Evidence</th></tr></thead><tbody>
+<tr><td class="nw">NFR-01</td><td>never send diagram data over a network</td><td><span class="v ok">Feasible</span></td><td><code>connect-src 'none'</code> in the exe and on the website</td><td>T: a connection attempt was blocked</td></tr>
+<tr><td class="nw">NFR-02</td><td>run only its own script</td><td><span class="v ok">Feasible</span></td><td>The script is pinned by its SHA-256 hash. The hash must be updated after every change to <code>app.html</code></td><td>T: <code>go test</code>, and hash check of the zips</td></tr>
+<tr><td class="nw">NFR-03</td><td>open damaged or crafted files safely</td><td><span class="v ok">Feasible</span></td><td>Every field is checked, ids are replaced if unsafe, and text is escaped</td><td>C; crafted files were tested for 2.2</td></tr>
+<tr><td class="nw">NFR-04</td><td>react smoothly up to a few hundred shapes</td><td><span class="v lim">With limits</span></td><td>See 5.1</td><td>T</td></tr>
+<tr><td class="nw">NFR-05</td><td>keep memory use bounded</td><td><span class="v lim">With limits</span></td><td>Undo and the route cache are capped. Diagram size and number of tabs are not, only a warning is shown</td><td>C</td></tr>
+<tr><td class="nw">NFR-06</td><td>keep the local page server unreachable for others</td><td><span class="v ok">Feasible</span></td><td>Listens on 127.0.0.1 only, answers GET and HEAD for <code>/</code>, checks the host name, has time limits</td><td>T: <code>go test</code></td></tr>
+<tr><td class="nw">NFR-07</td><td>close completely</td><td><span class="v ok">Feasible</span></td><td>Server stopped, WebView2 released, process ended</td><td>T: no process left after closing</td></tr>
+<tr><td class="nw">NFR-08</td><td>keep work after closing or a sudden stop</td><td><span class="v ok">Feasible</span></td><td>Autosave 300 ms after a change; see RISK-02 for its limit</td><td>T</td></tr>
+<tr><td class="nw">NFR-09</td><td>run on Windows as a single exe</td><td><span class="v lim">With limits</span></td><td>About 8 MB. Needs the Microsoft WebView2 Runtime. The exe is not signed (RISK-04)</td><td>T: Windows 11 only</td></tr>
+<tr><td class="nw">NFR-10</td><td>run without the exe in a browser</td><td><span class="v ok">Feasible</span></td><td>Edge was tested. Other browsers may lack the file dialog and use downloads</td><td>T: Edge; C: others</td></tr>
+</tbody></table></div>
+<h3 id="51-measured-drawing-speed">5.1 Measured drawing speed</h3>
+<p>Time for one full redraw of the scene in sUML 2.4. Measured on 24 Dec 2026 in headless Edge on an Intel Core i7-14700 with 32 GB memory. Slower computers will need longer.</p>
+<p><strong>Tidy diagram</strong> (lines between neighbours only)</p>
+<div class="tw"><table><thead><tr><th scope="col">Shapes / lines</th><th scope="col">Smart off</th><th scope="col">Smart on</th></tr></thead><tbody>
+<tr><td>100 / 150</td><td>16 ms</td><td>14 ms</td></tr>
+<tr><td>500 / 700</td><td>102 ms</td><td>108 ms</td></tr>
+</tbody></table></div>
+<p><strong>Tangled diagram</strong> (repeated lines and long lines across the page, the worst case tried)</p>
+<div class="tw"><table><thead><tr><th scope="col">Shapes / lines</th><th scope="col">Smart off</th><th scope="col">Smart on, first time</th><th scope="col">Smart on, routes cached</th></tr></thead><tbody>
+<tr><td>50 / 60</td><td>9 ms</td><td>69 ms</td><td>31 ms</td></tr>
+<tr><td>100 / 120</td><td>15 ms</td><td>82 ms</td><td>53 ms</td></tr>
+<tr><td>200 / 240</td><td>23 ms</td><td>1.0 s</td><td>75 ms</td></tr>
+<tr><td>500 / 600</td><td>70 ms</td><td>6.8 s</td><td>263 ms</td></tr>
+</tbody></table></div>
+<p>The tidy figures are the middle of two or three runs. The tangled figures are single runs, so read them as rough values.</p>
+<p><strong>Conclusion:</strong> drawing itself is fast enough. Automatic routing is the limit: with Smart on, a tangled diagram of about 200 shapes can pause for a second whenever the routes are calculated from scratch. Switching Smart off avoids this.</p>
+<h2 id="6-not-feasible-within-the-product-rules">6. Not feasible within the product rules</h2>
+<div class="tw"><table><thead><tr><th scope="col">Topic</th><th scope="col">Why</th><th scope="col">What would have to change</th></tr></thead><tbody>
+<tr><td>Working together live, accounts, cloud storage</td><td>Conflicts with CON-01</td><td>The offline rule</td></tr>
+<tr><td>Checking a model against the UML standard</td><td>sUML stores drawings, not a UML model</td><td>A different data model</td></tr>
+<tr><td>Windows app without WebView2</td><td>The window is WebView2</td><td>Another window technology, or a bundled browser and a much larger exe</td></tr>
+</tbody></table></div>
+<p>A macOS or Linux desktop app is possible in principle but not planned. The browser version is the way to use sUML there.</p>
+<h2 id="7-defects-found-in-24">7. Defects found in 2.4</h2>
+<div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Defect in 2.4</th><th scope="col">Effect for the user</th><th scope="col">Cause</th><th scope="col">Fix</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td class="nw">DEF-01</td><td>The sequence text is missing from saved <code>.suml.json</code> files</td><td>After saving, closing and opening the file, the shapes are there but the Sequence writer shows the example text. The manual says the text is saved with the diagram</td><td><code>docJson()</code> does not write <code>seqSrc</code> and <code>seqAt</code>. Autosave does keep them, which hides the problem until the file is opened again</td><td><code>docJson()</code> writes both fields; <code>normalize()</code> already read them</td><td><strong>Fixed</strong>, not released</td></tr>
+<tr><td class="nw">DEF-02</td><td>Copying one picture does not reach other apps</td><td>Ctrl+C on a picture, then paste in another app, does not give the picture</td><td><code>onCopyEvent()</code> uses <code>fetch()</code> on the embedded picture, which <code>connect-src 'none'</code> blocks</td><td><code>picPng()</code> decodes the embedded data without <code>fetch()</code>; the policy is unchanged. A failed copy now shows a message</td><td><strong>Fixed</strong>, not released</td></tr>
+</tbody></table></div>
+<p>Both were reproduced on 2.4 and tested again after the fix, on 24 Dec 2026. Files saved by 2.2 to 2.4 have already lost their sequence text; the fix helps only files saved with the new version.</p>
+<h2 id="8-risks">8. Risks</h2>
+<div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Risk</th><th scope="col">Effect</th><th scope="col">Handling today</th><th scope="col">Proposal</th></tr></thead><tbody>
+<tr><td class="nw">RISK-01</td><td>Routing time on large, tangled diagrams</td><td>Pauses of seconds</td><td>Cache; Smart can be switched off</td><td>Set a time limit for one redraw</td></tr>
+<tr><td class="nw">RISK-02</td><td>Browser storage is full, for example with many pictures</td><td>Autosave stops <strong>without a message</strong></td><td>Saving to a file still works</td><td>Tell the user when autosave fails</td></tr>
+<tr><td class="nw">RISK-03</td><td>The script hash is not updated after a change</td><td>The website shows a blocked app</td><td><code>update-csp.ps1</code>, zip check before a release</td><td>Check the hash in <code>go test</code></td></tr>
+<tr><td class="nw">RISK-04</td><td>The exe is not signed</td><td>Windows may warn when it is downloaded</td><td>None</td><td>Decide whether a signing certificate is worth its cost</td></tr>
+<tr><td class="nw">RISK-05</td><td>No automatic editor tests in the repository</td><td>A change can break the editor unnoticed</td><td><code>go test</code> covers the local server and settings limits; the editor is checked with scripts kept outside the repository</td><td>Add the browser checks to the repository</td></tr>
+<tr><td class="nw">RISK-06</td><td>One file of about 5,500 lines</td><td>Changes need care</td><td>Marked sections, code map</td><td>Keep the sections and update the design document</td></tr>
+</tbody></table></div>
+<h2 id="9-review">9. Review</h2>
+<div class="tw"><table><thead><tr><th scope="col">Role</th><th scope="col">Name</th><th scope="col">Date</th><th scope="col">Decision</th></tr></thead><tbody>
+<tr><td>Owner</td><td>Pack Waris</td><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="10-change-history">10. Change history</h2>
+<div class="tw"><table><thead><tr><th scope="col">Issue</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead><tbody>
+<tr><td>1.0</td><td>24 Dec 2026</td><td>First issue, based on sUML 2.4</td></tr>
+<tr><td>1.1</td><td>24 Dec 2026</td><td>DEF-01 and DEF-02 fixed, verdicts of FR-05 and FR-15 changed to feasible; document format changed to HTML</td></tr>
+</tbody></table></div>
+</main>
+</div>
+</body>
+</html>
