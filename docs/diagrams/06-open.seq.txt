@@ -1,0 +1,17 @@
+title Opening a file (untrusted input)
+actor User
+participant "Files" as F
+participant "Importer (.uxf)" as X
+participant "Validation" as V
+participant "Tabs" as T
+User -> F: Open or drop a file
+alt starts with a <diagram> element
+  F -> X: importUxf
+  X --> F: shapes and lines, skipped count
+else sUML JSON
+  F -> F: JSON.parse, needs nodes and edges
+end
+F -> T: openTab
+T -> V: normalize (safeIds, cleanNode, cleanEdge)
+V --> T: clean document
+T --> User: new tab, or an error message and no change

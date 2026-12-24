@@ -1,0 +1,16 @@
+title Start of the Windows app
+actor User
+participant "sUML.exe" as E
+participant "Loopback server" as L
+participant "WebView2 window" as W
+participant "app.html" as A
+User -> E: start
+E -> L: listen on 127.0.0.1:47391 (random port if busy)
+E -> W: create window, profile in LOCALAPPDATA
+W -> L: GET /
+L --> W: page + security headers (script hash)
+W -> A: run the page
+A -> E: sumlLoadConfig
+E --> A: settings JSON
+A -> A: read autosaved tabs, normalize
+A --> User: last diagrams on screen

@@ -1,0 +1,15 @@
+title Closing the Windows app
+actor User
+participant "sUML.exe" as E
+participant "app.html" as A
+User -> E: close button
+E -> A: __sumlRequestClose
+A -> E: sumlCloseAck
+opt unsaved tabs
+  A -> User: Save, discard or cancel?
+  User --> A: choice
+end
+A -> A: store tabs and settings
+A -> E: sumlQuit
+E -> E: stop server, release WebView2, exit
+note over E, A: No answer within 2 s: the exe closes anyway

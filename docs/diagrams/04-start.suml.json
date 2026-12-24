@@ -1,0 +1,330 @@
+{
+  "format": "suml",
+  "app": "simply handle IT UML",
+  "appVersion": "2.4",
+  "version": 1,
+  "title": "Start of the Windows app",
+  "savedAt": "2026-12-24T04:53:32.909Z",
+  "nodes": [
+    {
+      "id": "nmmlywy7z",
+      "type": "lifeline",
+      "x": 40,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "User",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "who": "actor",
+      "hdr": 52
+    },
+    {
+      "id": "n127fmeqw",
+      "type": "lifeline",
+      "x": 200,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "sUML.exe",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "niuudbrmx",
+      "type": "lifeline",
+      "x": 495.3,
+      "y": 40,
+      "w": 121.7,
+      "h": 482,
+      "text": "Loopback server",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nmbd0gkeb",
+      "type": "lifeline",
+      "x": 738.4,
+      "y": 40,
+      "w": 136.6,
+      "h": 482,
+      "text": "WebView2 window",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nd91qiv0l",
+      "type": "lifeline",
+      "x": 916.7,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "app.html",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "enxt2pgxh",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "start",
+      "noAvoid": true,
+      "from": "nmmlywy7z",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.1535
+      },
+      "to": "n127fmeqw",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.1535
+      },
+      "va": "t"
+    },
+    {
+      "id": "egxxpeir2",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "listen on 127.0.0.1:47391 (random port if busy)",
+      "noAvoid": true,
+      "from": "n127fmeqw",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.2324
+      },
+      "to": "niuudbrmx",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.2324
+      },
+      "va": "t"
+    },
+    {
+      "id": "eq2hpt14r",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "create window, profile in LOCALAPPDATA",
+      "noAvoid": true,
+      "from": "n127fmeqw",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.3112
+      },
+      "to": "nmbd0gkeb",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.3112
+      },
+      "va": "t"
+    },
+    {
+      "id": "eha2noqha",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "GET /",
+      "noAvoid": true,
+      "from": "nmbd0gkeb",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.39
+      },
+      "to": "niuudbrmx",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.39
+      },
+      "va": "t"
+    },
+    {
+      "id": "eonwluowf",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "page + security headers (script hash)",
+      "noAvoid": true,
+      "from": "niuudbrmx",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.4689
+      },
+      "to": "nmbd0gkeb",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.4689
+      },
+      "va": "t"
+    },
+    {
+      "id": "e5o107rur",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "run the page",
+      "noAvoid": true,
+      "from": "nmbd0gkeb",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.5477
+      },
+      "to": "nd91qiv0l",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.5477
+      },
+      "va": "t"
+    },
+    {
+      "id": "eclopu7x7",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "sumlLoadConfig",
+      "noAvoid": true,
+      "from": "nd91qiv0l",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.6266
+      },
+      "to": "n127fmeqw",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.6266
+      },
+      "va": "t"
+    },
+    {
+      "id": "e7v3tp8id",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "settings JSON",
+      "noAvoid": true,
+      "from": "n127fmeqw",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.7054
+      },
+      "to": "nd91qiv0l",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.7054
+      },
+      "va": "t"
+    },
+    {
+      "id": "e055uqnn4",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "read autosaved tabs, normalize",
+      "noAvoid": true,
+      "from": "nd91qiv0l",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.7842
+      },
+      "via": [
+        {
+          "x": 1013.7,
+          "y": 418
+        },
+        {
+          "x": 1013.7,
+          "y": 444
+        }
+      ],
+      "va": "b",
+      "p2": {
+        "x": 966.7,
+        "y": 444
+      }
+    },
+    {
+      "id": "ef29ungvw",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "last diagrams on screen",
+      "noAvoid": true,
+      "from": "nd91qiv0l",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.9004
+      },
+      "to": "nmmlywy7z",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.9004
+      },
+      "va": "t"
+    }
+  ],
+  "ink": [],
+  "comments": [],
+  "paths": []
+}
