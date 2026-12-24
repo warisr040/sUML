@@ -1,0 +1,346 @@
+{
+  "format": "suml",
+  "app": "simply handle IT UML",
+  "appVersion": "2.4",
+  "version": 1,
+  "title": "One edit, from mouse to autosave",
+  "savedAt": "2026-12-24T04:53:38.780Z",
+  "nodes": [
+    {
+      "id": "ngqh3mio7",
+      "type": "frame",
+      "x": 192.9,
+      "y": 144,
+      "w": 794.2,
+      "h": 202,
+      "text": "loop [every pointer move]",
+      "fill": "transparent",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "tab": true,
+      "layer": 1
+    },
+    {
+      "id": "nfo9kn2rk",
+      "type": "lifeline",
+      "x": 40,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "User",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "who": "actor",
+      "hdr": 52
+    },
+    {
+      "id": "n4dfkn5ps",
+      "type": "lifeline",
+      "x": 212.9,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "Input",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "n8yaz6njq",
+      "type": "lifeline",
+      "x": 387,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "Document",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "njcwdg3lp",
+      "type": "lifeline",
+      "x": 547,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "Undo",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nlo2fiyt2",
+      "type": "lifeline",
+      "x": 707,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "Renderer",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "ny82svufz",
+      "type": "lifeline",
+      "x": 867,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "Router",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "np9h3jlcq",
+      "type": "lifeline",
+      "x": 1027,
+      "y": 40,
+      "w": 100,
+      "h": 482,
+      "text": "Storage",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "eau9l709z",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "press and drag a shape",
+      "noAvoid": true,
+      "from": "nfo9kn2rk",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.1535
+      },
+      "to": "n4dfkn5ps",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.1535
+      },
+      "va": "t"
+    },
+    {
+      "id": "e1d6ii1hr",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "new position (snapped)",
+      "noAvoid": true,
+      "from": "n4dfkn5ps",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.3154
+      },
+      "to": "n8yaz6njq",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.3154
+      },
+      "va": "t"
+    },
+    {
+      "id": "e55e4vsid",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "draw scene and overlay",
+      "noAvoid": true,
+      "from": "n4dfkn5ps",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.3942
+      },
+      "to": "nlo2fiyt2",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.3942
+      },
+      "va": "t"
+    },
+    {
+      "id": "e627thg0f",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "route the lines",
+      "noAvoid": true,
+      "from": "nlo2fiyt2",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.473
+      },
+      "to": "ny82svufz",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.473
+      },
+      "va": "t"
+    },
+    {
+      "id": "egzzvkxhh",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "points (cached)",
+      "noAvoid": true,
+      "from": "ny82svufz",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.5519
+      },
+      "to": "nlo2fiyt2",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.5519
+      },
+      "va": "t"
+    },
+    {
+      "id": "etm655g50",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "release",
+      "noAvoid": true,
+      "from": "nfo9kn2rk",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.6639
+      },
+      "to": "n4dfkn5ps",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.6639
+      },
+      "va": "t"
+    },
+    {
+      "id": "efaec85nn",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "push the state before the drag",
+      "noAvoid": true,
+      "from": "n4dfkn5ps",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.7427
+      },
+      "to": "njcwdg3lp",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.7427
+      },
+      "va": "t"
+    },
+    {
+      "id": "e3n5auxpm",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "final drawing",
+      "noAvoid": true,
+      "from": "n4dfkn5ps",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.8216
+      },
+      "to": "nlo2fiyt2",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.8216
+      },
+      "va": "t"
+    },
+    {
+      "id": "e7hp14bgl",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": false,
+      "label": "autosave after 300 ms",
+      "noAvoid": true,
+      "from": "n4dfkn5ps",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.9004
+      },
+      "to": "np9h3jlcq",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.9004
+      },
+      "va": "t"
+    }
+  ],
+  "ink": [],
+  "comments": [],
+  "paths": []
+}

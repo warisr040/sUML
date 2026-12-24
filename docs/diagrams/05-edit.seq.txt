@@ -1,0 +1,19 @@
+title One edit, from mouse to autosave
+actor User
+participant "Input" as I
+participant "Document" as D
+participant "Undo" as U
+participant "Renderer" as R
+participant "Router" as T
+participant "Storage" as S
+User -> I: press and drag a shape
+loop every pointer move
+  I -> D: new position (snapped)
+  I -> R: draw scene and overlay
+  R -> T: route the lines
+  T --> R: points (cached)
+end
+User -> I: release
+I -> U: push the state before the drag
+I -> R: final drawing
+I ->> S: autosave after 300 ms

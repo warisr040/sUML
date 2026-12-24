@@ -1,0 +1,294 @@
+{
+  "format": "suml",
+  "app": "simply handle IT UML",
+  "appVersion": "2.4",
+  "version": 1,
+  "title": "Closing the Windows app",
+  "savedAt": "2026-12-24T04:55:23.857Z",
+  "nodes": [
+    {
+      "id": "nd87er98n",
+      "type": "frame",
+      "x": 20,
+      "y": 220,
+      "w": 710.5,
+      "h": 126,
+      "text": "opt [unsaved tabs]",
+      "fill": "transparent",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "tab": true,
+      "layer": 1
+    },
+    {
+      "id": "nwt3kkr03",
+      "type": "note",
+      "x": 200,
+      "y": 510,
+      "w": 390.5,
+      "h": 31,
+      "text": "No answer within 2 s: the exe closes anyway",
+      "fill": "#fff8c5",
+      "stroke": "#b59f3b",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nvoz8x731",
+      "type": "lifeline",
+      "x": 40,
+      "y": 40,
+      "w": 100,
+      "h": 529,
+      "text": "User",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "who": "actor",
+      "hdr": 52
+    },
+    {
+      "id": "nl0tntraz",
+      "type": "lifeline",
+      "x": 200,
+      "y": 40,
+      "w": 100,
+      "h": 529,
+      "text": "sUML.exe",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nfl2r365q",
+      "type": "lifeline",
+      "x": 490.5,
+      "y": 40,
+      "w": 100,
+      "h": 529,
+      "text": "app.html",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "ekbextc2m",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "close button",
+      "noAvoid": true,
+      "from": "nvoz8x731",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.1399
+      },
+      "to": "nl0tntraz",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.1399
+      },
+      "va": "t"
+    },
+    {
+      "id": "eiowycajg",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "__sumlRequestClose",
+      "noAvoid": true,
+      "from": "nl0tntraz",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.2117
+      },
+      "to": "nfl2r365q",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.2117
+      },
+      "va": "t"
+    },
+    {
+      "id": "eln4gqr35",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "sumlCloseAck",
+      "noAvoid": true,
+      "from": "nfl2r365q",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.2836
+      },
+      "to": "nl0tntraz",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.2836
+      },
+      "va": "t"
+    },
+    {
+      "id": "e94q4k3ex",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "Save, discard or cancel?",
+      "noAvoid": true,
+      "from": "nfl2r365q",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.431
+      },
+      "to": "nvoz8x731",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.431
+      },
+      "va": "t"
+    },
+    {
+      "id": "e9x4w6yaw",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "choice",
+      "noAvoid": true,
+      "from": "nvoz8x731",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.5028
+      },
+      "to": "nfl2r365q",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.5028
+      },
+      "va": "t"
+    },
+    {
+      "id": "e9veerrxj",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "store tabs and settings",
+      "noAvoid": true,
+      "from": "nfl2r365q",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.6049
+      },
+      "via": [
+        {
+          "x": 587.5,
+          "y": 360
+        },
+        {
+          "x": 587.5,
+          "y": 386
+        }
+      ],
+      "va": "b",
+      "p2": {
+        "x": 540.5,
+        "y": 386
+      }
+    },
+    {
+      "id": "eq68ssfnt",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "sumlQuit",
+      "noAvoid": true,
+      "from": "nfl2r365q",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.7108
+      },
+      "to": "nl0tntraz",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.7108
+      },
+      "va": "t"
+    },
+    {
+      "id": "e3r33sszw",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "stop server, release WebView2, exit",
+      "noAvoid": true,
+      "from": "nl0tntraz",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.7826
+      },
+      "via": [
+        {
+          "x": 297,
+          "y": 454
+        },
+        {
+          "x": 297,
+          "y": 480
+        }
+      ],
+      "va": "b",
+      "p2": {
+        "x": 250,
+        "y": 480
+      }
+    }
+  ],
+  "ink": [],
+  "comments": [],
+  "paths": []
+}

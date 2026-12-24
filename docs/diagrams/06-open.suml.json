@@ -1,0 +1,323 @@
+{
+  "format": "suml",
+  "app": "simply handle IT UML",
+  "appVersion": "2.4",
+  "version": 1,
+  "title": "Opening a file (untrusted input)",
+  "savedAt": "2026-12-24T04:53:38.750Z",
+  "nodes": [
+    {
+      "id": "nv0pla6ti",
+      "type": "frame",
+      "x": 180,
+      "y": 144,
+      "w": 603.5,
+      "h": 216,
+      "text": "alt [starts with a <diagram> element]",
+      "fill": "transparent",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "tab": true,
+      "layer": 1
+    },
+    {
+      "id": "n39o8g5bc",
+      "type": "lifeline",
+      "x": 40,
+      "y": 40,
+      "w": 100,
+      "h": 496,
+      "text": "User",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1,
+      "who": "actor",
+      "hdr": 52
+    },
+    {
+      "id": "noxjmsfrv",
+      "type": "lifeline",
+      "x": 200,
+      "y": 40,
+      "w": 100,
+      "h": 496,
+      "text": "Files",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nrlm8k3t5",
+      "type": "lifeline",
+      "x": 492.3,
+      "y": 40,
+      "w": 109.8,
+      "h": 496,
+      "text": "Importer (.uxf)",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nxne8ncdz",
+      "type": "lifeline",
+      "x": 657.2,
+      "y": 40,
+      "w": 100,
+      "h": 496,
+      "text": "Validation",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    },
+    {
+      "id": "nhtjm608t",
+      "type": "lifeline",
+      "x": 937.6,
+      "y": 40,
+      "w": 100,
+      "h": 496,
+      "text": "Tabs",
+      "fill": "#ffffff",
+      "stroke": "#3b4252",
+      "color": "#1f2430",
+      "fs": 13,
+      "dash": false,
+      "seq": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "e87fml9w7",
+      "seq": 1,
+      "from": null,
+      "to": null,
+      "p1": {
+        "x": 180,
+        "y": 264
+      },
+      "p2": {
+        "x": 783.5,
+        "y": 264
+      },
+      "route": "straight",
+      "head": "none",
+      "tail": "none",
+      "dash": "dash",
+      "label": "[sUML JSON]",
+      "ha": "l",
+      "va": "b",
+      "noAvoid": true
+    },
+    {
+      "id": "ez3ora2hy",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "Open or drop a file",
+      "noAvoid": true,
+      "from": "n39o8g5bc",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.1492
+      },
+      "to": "noxjmsfrv",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.1492
+      },
+      "va": "t"
+    },
+    {
+      "id": "ehd9dwd9n",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "importUxf",
+      "noAvoid": true,
+      "from": "noxjmsfrv",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.3065
+      },
+      "to": "nrlm8k3t5",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.3065
+      },
+      "va": "t"
+    },
+    {
+      "id": "ewxk495kd",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "shapes and lines, skipped count",
+      "noAvoid": true,
+      "from": "nrlm8k3t5",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.3831
+      },
+      "to": "noxjmsfrv",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.3831
+      },
+      "va": "t"
+    },
+    {
+      "id": "e4cqty2wh",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "JSON.parse, needs nodes and edges",
+      "noAvoid": true,
+      "from": "noxjmsfrv",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.5282
+      },
+      "via": [
+        {
+          "x": 297,
+          "y": 302
+        },
+        {
+          "x": 297,
+          "y": 328
+        }
+      ],
+      "va": "b",
+      "p2": {
+        "x": 250,
+        "y": 328
+      }
+    },
+    {
+      "id": "erd29t1vm",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "openTab",
+      "noAvoid": true,
+      "from": "noxjmsfrv",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.6734
+      },
+      "to": "nhtjm608t",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.6734
+      },
+      "va": "t"
+    },
+    {
+      "id": "ezvudge37",
+      "seq": 1,
+      "route": "straight",
+      "head": "arrow",
+      "tail": "none",
+      "dash": false,
+      "label": "normalize (safeIds, cleanNode, cleanEdge)",
+      "noAvoid": true,
+      "from": "nhtjm608t",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.75
+      },
+      "to": "nxne8ncdz",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.75
+      },
+      "va": "t"
+    },
+    {
+      "id": "eobfttzwm",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "clean document",
+      "noAvoid": true,
+      "from": "nxne8ncdz",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.8266
+      },
+      "to": "nhtjm608t",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.8266
+      },
+      "va": "t"
+    },
+    {
+      "id": "e19kmh673",
+      "seq": 1,
+      "route": "straight",
+      "head": "open",
+      "tail": "none",
+      "dash": "dash",
+      "label": "new tab, or an error message and no change",
+      "noAvoid": true,
+      "from": "nhtjm608t",
+      "fromSide": "pt",
+      "fromAt": {
+        "u": 0.5,
+        "v": 0.9032
+      },
+      "to": "n39o8g5bc",
+      "toSide": "pt",
+      "toAt": {
+        "u": 0.5,
+        "v": 0.9032
+      },
+      "va": "t"
+    }
+  ],
+  "ink": [],
+  "comments": [],
+  "paths": []
+}
