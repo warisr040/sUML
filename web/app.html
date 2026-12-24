@@ -1865,7 +1865,7 @@ function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(persistTabs, 3
 const TABS_KEY = 'suml.tabs.v1';
 const curTab = () => tabs.find(t => t.id === activeTab);
 function newTabObj(d) { return { id: rid('t'), doc: normalize(d || { title: 'Untitled diagram', nodes: [], edges: [] }), undo: [], redo: [], view: null, dirty: false }; }
-function stashTab() { const t = curTab(); if (t) { t.doc = doc; t.undo = undoStack; t.redo = redoStack; t.view = { ...view }; } }
+function stashTab() { const t = curTab(); if (t) { t.doc = doc; t.undo = undoStack; t.redo = redoStack; t.view = { ...view }; if (!$('#seqPanel').hidden) t.seqDraft = seqTyped(); } }
 function persistTabs() {
   clearTimeout(saveT);
   try { localStorage.setItem(TABS_KEY, JSON.stringify({ active: activeTab, tabs: tabs.map(t => ({ id: t.id, dirty: t.dirty, fname: t.fname, doc: t.id === activeTab ? doc : t.doc })) })); } catch (_) {}
@@ -1877,11 +1877,12 @@ function activate(id, fit) {
   clearSel(); selC = null; cmtDraw = false; hoverId = null; drag = null; smartHover = null;
   renderAll(); if (cmtMode) renderCmtBar();
   if (t.view && !fit) { view = { ...t.view }; applyView(); } else fitView();
+  if (!$('#seqPanel').hidden) toggleSeq(true, false);   // the open Sequence writer follows the tab
   persistTabs();
 }
 async function openTab(d, opts = {}) {
   const c = curTab();
-  if (opts.reuse !== false && c && !c.dirty && !doc.nodes.length && !doc.edges.length) {
+  if (opts.reuse !== false && c && !c.dirty && !doc.nodes.length && !doc.edges.length && seqTyped() === undefined) {
     c.doc = normalize(d || {}); c.undo = []; c.redo = []; c.view = null; activeTab = null; activate(c.id, true); return c;
   }
   if (tabs.length >= 10) {
@@ -2414,10 +2415,17 @@ function applySeq(src) {
   ROUTE_CACHE.clear(); clearSel(); renderAll(); scheduleSave();
   return [];
 }
-function toggleSeq(force) {
+// Text typed in the Sequence writer but not built yet; it stays with its tab (t.seqDraft) until it is built or the writer is closed.
+const seqShown = () => doc.seqSrc != null ? doc.seqSrc : SEQ_EXAMPLE;
+function seqTyped() {
+  const ta = $('#seqPanel textarea'), t = curTab();
+  if ($('#seqPanel').hidden || !ta) return t ? t.seqDraft : undefined;
+  return ta.value === seqShown() || (doc.seqSrc == null && !ta.value.trim()) ? undefined : ta.value;
+}
+function toggleSeq(force, focus = true) {
   const p = $('#seqPanel'); p.hidden = force === undefined ? !p.hidden : !force; if (p.hidden) return;
   p.innerHTML = '';
-  const ta = el('textarea', { spellcheck: 'false', autocomplete: 'off' }); ta.value = doc.seqSrc != null ? doc.seqSrc : SEQ_EXAMPLE;
+  const ta = el('textarea', { spellcheck: 'false', autocomplete: 'off' }); const tab = curTab(); ta.value = tab && tab.seqDraft !== undefined ? tab.seqDraft : seqShown(); if (tab) delete tab.seqDraft;
   const msg = el('div', {});
   const build = () => { const errs = applySeq(ta.value); msg.className = errs.length ? 'cerr' : 'cok'; msg.textContent = errs.length ? errs.slice(0, 10).join('\n') : '✓ Built — edit the text and build again any time (Ctrl+Enter). Other shapes on the page are kept.'; if (!errs.length) fitView(); };
   ta.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); build(); } if (ev.key === 'Tab') { ev.preventDefault(); const a = ta.selectionStart; ta.setRangeText('  ', a, ta.selectionEnd, 'end'); } });
@@ -2426,7 +2434,7 @@ function toggleSeq(force) {
     el('div', { class: 'cbar' }, btn('▶ Build (Ctrl+Enter)', build, 'primary'), btn('Example', () => { ta.value = SEQ_EXAMPLE; ta.focus(); }),
       btn('Remove sequence', () => { if (!doc.nodes.some(n => n.seq)) return; pushUndo(); const ids = new Set(doc.nodes.filter(n => n.seq).map(n => n.id)); doc.nodes = doc.nodes.filter(n => !n.seq); doc.edges = doc.edges.filter(e => !e.seq && !ids.has(e.from) && !ids.has(e.to)); delete doc.seqAt; clearSel(); renderAll(); scheduleSave(); msg.className = 'cok'; msg.textContent = 'Sequence removed (the text is kept here).'; })),
     msg, el('details', {}, el('summary', {}, 'Syntax'), el('pre', {}, SEQ_HELP)));
-  setTimeout(() => ta.focus(), 0);
+  if (focus) setTimeout(() => ta.focus(), 0);
 }
 function readFile(file) { const r = new FileReader(); r.onload = () => openText(r.result, null, file.name); r.readAsText(file); }
 function svgString(o = {}) {
