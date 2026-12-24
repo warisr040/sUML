@@ -918,6 +918,8 @@ function nearestSide(n, p) {
   const d = [['top', Math.abs(p.y - n.y)], ['bottom', Math.abs(n.y + n.h - p.y)], ['left', Math.abs(p.x - n.x)], ['right', Math.abs(n.x + n.w - p.x)]];
   return d.sort((a, b) => a[1] - b[1])[0][0];
 }
+// a line end placed inside a swimlane, frame or package (not on its border): the line goes straight to that point
+const insideFrame = (n, side, p) => side === 'pt' && !!(SH[n.type] || {}).container && p.x > n.x + 1 && p.x < n.x + n.w - 1 && p.y > n.y + 1 && p.y < n.y + n.h - 1;
 function lifeAnchor(n, p) {   // a point on a lifeline's dashed line (below its header)
   const H = lifeHdr(n); if (p.y <= n.y + H) return null;
   const y = Math.max(n.y + H + 4, Math.min(n.y + n.h, snapOn ? snapV(p.y) : p.y)), q = { x: n.x + n.w / 2, y };
@@ -1120,7 +1122,8 @@ function anchoredPts(e, a, b, sa, sb) {
   const ta = sa !== 'auto' ? anchorPt(a, sa, e.fromAt) : ctr(a), tb = sb !== 'auto' ? anchorPt(b, sb, e.toAt) : ctr(b);
   if (e.route !== 'ortho') return [sa !== 'auto' ? ta : clip(a, tb), sb !== 'auto' ? tb : clip(b, ta)];
   const A = sa === 'auto' ? autoSide(a, tb) : sa, B = sb === 'auto' ? autoSide(b, ta) : sb;
-  const p1 = slotPt(e, 'from', a, A, anchorPt(a, A, e.fromAt)), p2 = slotPt(e, 'to', b, B, anchorPt(b, B, e.toAt)), d1 = SIDE_DIR[A] || (A === 'pt' ? SIDE_DIR[nearestSide(a, p1)] : null), d2 = SIDE_DIR[B] || (B === 'pt' ? SIDE_DIR[nearestSide(b, p2)] : null);
+  const p1 = slotPt(e, 'from', a, A, anchorPt(a, A, e.fromAt)), p2 = slotPt(e, 'to', b, B, anchorPt(b, B, e.toAt)), inA = insideFrame(a, A, p1), inB = insideFrame(b, B, p2),
+    d1 = SIDE_DIR[A] || (A === 'pt' && !inA ? SIDE_DIR[nearestSide(a, p1)] : null), d2 = SIDE_DIR[B] || (B === 'pt' && !inB ? SIDE_DIR[nearestSide(b, p2)] : null);
   let G = 3 * GRID;
   const onEdge = (n, p, d) => !d || n.type === '_pt' ? p : d[0] > 0 ? { x: n.x + n.w, y: p.y } : d[0] < 0 ? { x: n.x, y: p.y } : d[1] > 0 ? { x: p.x, y: n.y + n.h } : { x: p.x, y: n.y };
   const q1 = onEdge(a, p1, d1), q2 = onEdge(b, p2, d2);
@@ -1131,6 +1134,9 @@ function anchoredPts(e, a, b, sa, sb) {
   else if (d1 && d2 && d1[0] === -d2[0] && d1[1] === -d2[1]) {
     const gap = d1[0] ? (q2.x - q1.x) * d1[0] : (q2.y - q1.y) * d1[1];
     if (gap > 0) G = gap < 4 * UG ? Math.min(UG, gap / 2) : Math.min(G, gap / 2);
+  } else if (inA !== inB && (d1 || d2)) {   // one end is a free point in a frame: the stub must not run past it
+    const d = d1 || d2, u = d1 ? q1 : q2, v = d1 ? q2 : q1, gap = (v.x - u.x) * d[0] + (v.y - u.y) * d[1];
+    if (gap > 0) G = Math.min(G, gap / 2);
   }
   // a stub must not end inside (or right next to) another object, or the router starts inside it and gives up
   const stubLen = (q, d, own) => {
@@ -1270,14 +1276,14 @@ function keepEnds(n) {
     if (e[sk] === 'center') continue;
     const pts = RENDERED.get(e.id) || edgePoints(e); if (!pts) continue;
     const q = end === 'from' ? pts[0] : pts[pts.length - 1];
-    out.push({ e, end, q: { x: q.x, y: q.y }, sd: n.type === 'lifeline' && Math.abs(q.x - (n.x + n.w / 2)) < 2 && q.y > n.y + lifeHdr(n) ? 'mid' : nearestSide(n, q) });
+    out.push({ e, end, q: { x: q.x, y: q.y }, sd: n.type === 'lifeline' && Math.abs(q.x - (n.x + n.w / 2)) < 2 && q.y > n.y + lifeHdr(n) ? 'mid' : insideFrame(n, e[sk], q) ? 'in' : nearestSide(n, q) });
   }
   return out;
 }
 function applyKeptEnds(n, keep) {
   const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), m = sz => Math.min(4, sz / 2), sh = n.type === 'lifeline' ? lifeHdr(n) : n.h;
   for (const k of keep) {
-    const q = k.sd === 'mid' ? { x: n.x + n.w / 2, y: cl(k.q.y, n.y + lifeHdr(n), n.y + n.h) } : k.sd === 'left' || k.sd === 'right' ? { x: k.sd === 'left' ? n.x : n.x + n.w, y: cl(k.q.y, n.y + m(sh), n.y + sh - m(sh)) }
+    const q = k.sd === 'in' ? { x: cl(k.q.x, n.x, n.x + n.w), y: cl(k.q.y, n.y, n.y + n.h) } : k.sd === 'mid' ? { x: n.x + n.w / 2, y: cl(k.q.y, n.y + lifeHdr(n), n.y + n.h) } : k.sd === 'left' || k.sd === 'right' ? { x: k.sd === 'left' ? n.x : n.x + n.w, y: cl(k.q.y, n.y + m(sh), n.y + sh - m(sh)) }
       : { x: cl(k.q.x, n.x + m(n.w), n.x + n.w - m(n.w)), y: k.sd === 'top' ? n.y : n.y + n.h };
     setEnd(k.e, k.end, n.id, { side: 'pt', at: { u: +((q.x - n.x) / n.w).toFixed(4), v: +((q.y - n.y) / n.h).toFixed(n.type === 'lifeline' ? 7 : 4) } });
   }
@@ -3218,6 +3224,13 @@ function smartGuides(dx, dy) {
   if (gapY) { const cx = f1(x0 + fx + W / 2); lines.push({ gap: 1, x1: cx, y1: f1(gapY.A.e), x2: cx, y2: f1(y0 + fy) }, { gap: 1, x1: cx, y1: f1(y0 + fy + H), x2: cx, y2: f1(gapY.B.s) }); }
   return { dx: ddx, dy: ddy, lines };
 }
+// Snap on: the distance from v to the next snap line in direction dir, so an arrow key lands on the grid like a drag does
+function toSnap(v, dir) { const st = snapStep(), k = v / st; return ((dir > 0 ? Math.floor(k + 1e-3) + 1 : Math.ceil(k - 1e-3) - 1) * st) - v; }
+function snapNudge(ux, uy) {   // the first selected shape (or line) lands on the grid; everything else keeps its distance to it
+  let f = selNodes()[0];
+  if (!f) { const e = selEdges()[0], pts = e && (RENDERED.get(e.id) || edgePoints(e)); f = e && ((!e.from && e.p1) || (!e.to && e.p2) || (e.via && e.via[0]) || (pts && pts[0])); }
+  if (f) nudge(ux ? toSnap(f.x, ux) : 0, uy ? toSnap(f.y, uy) : 0);
+}
 function nudge(dx, dy) {
   if (!sel.nodes.size && !sel.edges.size) return; pushUndo(); if (sel.nodes.size) freezeAnchors(new Set(sel.nodes));
   // selected lines move like a dragged line: joints and loose ends move, attached ends slide along their box side
@@ -3236,7 +3249,7 @@ function nudge(dx, dy) {
       const nid = e[end]; if (!nid || sel.nodes.has(nid)) continue;
       const n = byId[nid]; if (!n || !n.w || !n.h) continue;
       const sd = nearestSide(n, q0);
-      const q = sd === 'top' || sd === 'bottom' ? { x: cl(q0.x + dx, n.x, n.x + n.w), y: sd === 'top' ? n.y : n.y + n.h } : { x: sd === 'left' ? n.x : n.x + n.w, y: cl(q0.y + dy, n.y, n.y + n.h) };
+      const q = insideFrame(n, e[end + 'Side'], q0) ? { x: cl(q0.x + dx, n.x, n.x + n.w), y: cl(q0.y + dy, n.y, n.y + n.h) } : sd === 'top' || sd === 'bottom' ? { x: cl(q0.x + dx, n.x, n.x + n.w), y: sd === 'top' ? n.y : n.y + n.h } : { x: sd === 'left' ? n.x : n.x + n.w, y: cl(q0.y + dy, n.y, n.y + n.h) };
       setEnd(e, end, nid, { side: 'pt', at: { u: +((q.x - n.x) / n.w).toFixed(4), v: +((q.y - n.y) / n.h).toFixed(4) } });
     }
   }
@@ -3483,7 +3496,7 @@ window.addEventListener('pointermove', ev => {
           const n = byId[nid]; if (!n || !n.w || !n.h) continue;
           // slide along the side the end is on; never jump to the opposite side of the box
           const sd = nearestSide(n, q0), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-          const q = sd === 'top' || sd === 'bottom' ? { x: cl(q0.x + dx, n.x, n.x + n.w), y: sd === 'top' ? n.y : n.y + n.h } : { x: sd === 'left' ? n.x : n.x + n.w, y: cl(q0.y + dy, n.y, n.y + n.h) };
+          const q = insideFrame(n, e[end + 'Side'], q0) ? { x: cl(q0.x + dx, n.x, n.x + n.w), y: cl(q0.y + dy, n.y, n.y + n.h) } : sd === 'top' || sd === 'bottom' ? { x: cl(q0.x + dx, n.x, n.x + n.w), y: sd === 'top' ? n.y : n.y + n.h } : { x: sd === 'left' ? n.x : n.x + n.w, y: cl(q0.y + dy, n.y, n.y + n.h) };
           setEnd(e, end, nid, { side: 'pt', at: { u: +((q.x - n.x) / n.w).toFixed(4), v: +((q.y - n.y) / n.h).toFixed(4) } });
         }
       }
@@ -3716,9 +3729,10 @@ window.addEventListener('keydown', ev => {
     else if (key === 'f2') toast(sel.nodes.size + sel.edges.size ? 'Select just one box or line to edit its text (F2)' : 'Select a box or line, then press F2 to edit its text');
     return;
   }
-  const step = ev.shiftKey ? (snapOn ? snapStep() : DOT) : 1;
-  if (key === 'arrowleft') { ev.preventDefault(); nudge(-step, 0); } else if (key === 'arrowright') { ev.preventDefault(); nudge(step, 0); }
-  else if (key === 'arrowup') { ev.preventDefault(); nudge(0, -step); } else if (key === 'arrowdown') { ev.preventDefault(); nudge(0, step); }
+  // Snap on: one snap step, landing on the grid (Shift = 1 px). Snap off: 1 px (Shift = one grid step).
+  const arrow = (ux, uy) => { ev.preventDefault(); if (snapOn && !ev.shiftKey) return snapNudge(ux, uy); const st = ev.shiftKey && !snapOn ? DOT : 1; nudge(ux * st, uy * st); };
+  if (key === 'arrowleft') arrow(-1, 0); else if (key === 'arrowright') arrow(1, 0);
+  else if (key === 'arrowup') arrow(0, -1); else if (key === 'arrowdown') arrow(0, 1);
 });
 window.addEventListener('keyup', ev => { if (ev.code === 'Space') { spaceDown = false; if (!drag) stage.classList.remove('panning'); } });
 window.addEventListener('blur', () => { spaceDown = false; stage.classList.remove('panning'); });
@@ -4062,7 +4076,7 @@ function helpContent() {
       <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / redo</td></tr>
       <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> <kbd>V</kbd> <kbd>D</kbd></td><td>Copy / paste / duplicate</td></tr>
       <tr><td><kbd>Del</kbd></td><td>Delete selection</td></tr>
-      <tr><td>Arrows (+<kbd>Shift</kbd>)</td><td>Nudge shapes and lines 1 px (one grid step)</td></tr>
+      <tr><td>Arrows (+<kbd>Shift</kbd>)</td><td>Move shapes and lines. Snap on: one snap step, onto the grid (1 px). Snap off: 1 px (one grid step)</td></tr>
       <tr><td><kbd>Enter</kbd> / <kbd>F2</kbd></td><td>Edit selected text</td></tr>
       <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save (to the same file once it has one)</td></tr>
       <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save As — choose name and folder</td></tr>
