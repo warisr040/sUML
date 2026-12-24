@@ -32,9 +32,9 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <h1>Software Requirement Feasibility Record</h1>
 <p><strong>sUML (simply handle IT UML)</strong></p>
 <div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><td>Document</td><td>SUML-SRFR-001, issue 1.2</td></tr>
+<tr><td>Document</td><td>SUML-SRFR-001, issue 1.3</td></tr>
 <tr><td>Date</td><td>24 Dec 2026</td></tr>
-<tr><td>Software baseline</td><td>sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) plus the three defect fixes in commits <code>2c1e15e</code> and <code>eb206b8</code>, not released yet</td></tr>
+<tr><td>Software baseline</td><td>sUML 2.4.1 = sUML 2.4 (tag <code>v2.4</code>, commit <code>b2da612</code>) with the three defect fixes of 2.4.1 (commits <code>2c1e15e</code> and <code>eb206b8</code>)</td></tr>
 <tr><td>Author</td><td>Prepared for Pack Waris</td></tr>
 <tr><td>Status</td><td>Draft, waiting for Pack's review</td></tr>
 <tr><td>Related document</td><td><a href="software-architecture-and-basic-design.html">Software Architecture Design with Basic Design</a></td></tr>
@@ -46,7 +46,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td><span class="v lim">Feasible with limits</span></td><td>8</td><td>FR-03, FR-13, FR-14, FR-16, FR-17, NFR-04, NFR-05, NFR-09</td></tr>
 <tr><td><span class="v no">Not feasible within the product rules</span></td><td>3</td><td>see section 6</td></tr>
 </tbody></table></div>
-<p>Three defects were found in 2.4 while writing this record (FR-05 and FR-15). All are fixed after 2.4 and will be part of the next release (section 7).</p>
+<p>Three defects were found in 2.4 while writing this record (FR-05 and FR-15). All are fixed in 2.4.1 (section 7).</p>
 <h2 id="2-how-to-read-this-record">2. How to read this record</h2>
 <p>This record was written after the software existed. The requirements were collected from the release notes, the manual and the 2.4 source code, so for most of them feasibility is shown by a working implementation and not by a forecast.</p>
 <p><strong>Verdicts</strong></p>
@@ -57,7 +57,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 </tbody></table></div>
 <p><strong>Evidence</strong></p>
 <div class="tw"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
-<tr><td>T</td><td>Tested between 22 and 24 Dec 2026, on 2.4 or on the build with the fixes</td></tr>
+<tr><td>T</td><td>Tested between 22 and 24 Dec 2026, on 2.4 or 2.4.1</td></tr>
 <tr><td>C</td><td>Confirmed by reading the 2.4 code, not tested again for this record</td></tr>
 </tbody></table></div>
 <h2 id="3-constraints">3. Constraints</h2>
@@ -74,7 +74,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td class="nw">FR-02</td><td>connect shapes with UML line styles, straight or at right angles, with bends the user can place</td><td>1.0</td><td><span class="v ok">Feasible</span></td><td>10 line styles, 6 end shapes, joints, free lines</td><td>T: main styles</td></tr>
 <tr><td class="nw">FR-03</td><td>route right-angle lines around shapes automatically</td><td>1.0, 1.5, 2.0</td><td><span class="v lim">With limits</span></td><td>Shortest-path search on a sparse grid, with a cache. Slow on large, tangled diagrams (section 5.1)</td><td>T</td></tr>
 <tr><td class="nw">FR-04</td><td>keep line ends in place when a shape is resized</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>Ends are stored as a fraction of the shape's size and recalculated</td><td>T: lifelines</td></tr>
-<tr><td class="nw">FR-05</td><td>build a sequence diagram from text that can be edited and built again</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>The text is saved in the file. Files saved by 2.2 to 2.4 do not contain it (DEF-01, fixed after 2.4). Each tab has its own text (DEF-03, fixed after 2.4)</td><td>T</td></tr>
+<tr><td class="nw">FR-05</td><td>build a sequence diagram from text that can be edited and built again</td><td>2.2</td><td><span class="v ok">Feasible</span></td><td>The text is saved in the file. Files saved by 2.2 to 2.4 do not contain it (DEF-01, fixed in 2.4.1). Each tab has its own text (DEF-03, fixed in 2.4.1)</td><td>T</td></tr>
 <tr><td class="nw">FR-06</td><td>size the text box and the line of a lifeline separately</td><td>2.4</td><td><span class="v ok">Feasible</span></td><td>The box stops above the first message, the line at the last one</td><td>T</td></tr>
 <tr><td class="nw">FR-07</td><td>show whether a line end is connected or loose</td><td>2.4</td><td><span class="v ok">Feasible</span></td><td>Shown on hover and selection only, never in a picture</td><td>T</td></tr>
 <tr><td class="nw">FR-08</td><td>snap to a grid, show guides, and show the snap position (ON/OFF)</td><td>1.0, 2.1, 2.4</td><td><span class="v ok">Feasible</span></td><td>Grid steps of 5, 10 or 20 units</td><td>T: snap position; C: guides</td></tr>
@@ -84,7 +84,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td class="nw">FR-12</td><td>work on several diagrams in tabs, with undo and redo</td><td>1.0</td><td><span class="v ok">Feasible</span></td><td>Up to 200 undo steps and about 24 MB for each diagram; a warning from the 11th tab</td><td>T: tabs and undo</td></tr>
 <tr><td class="nw">FR-13</td><td>save, open and autosave diagrams</td><td>1.0</td><td><span class="v lim">With limits</span></td><td>Needs the system file dialog, otherwise it falls back to a download. Autosave is limited by browser storage (RISK-02)</td><td>T</td></tr>
 <tr><td class="nw">FR-14</td><td>copy an area of the canvas to the clipboard and save SVG or PNG</td><td>1.0, 1.4</td><td><span class="v lim">With limits</span></td><td>Clipboard access depends on the browser; a Save button is offered instead. The longer side of a PNG is limited to 12,000 px</td><td>T: SVG and snip; C: PNG limit</td></tr>
-<tr><td class="nw">FR-15</td><td>place pictures on the canvas and copy them to other apps</td><td>1.5</td><td><span class="v ok">Feasible</span></td><td>One picture at a time is copied as a PNG in its original size. Not possible in 2.4 (DEF-02, fixed after 2.4)</td><td>T: copying PNG, JPEG and WebP, and pasting into Word; C: placing</td></tr>
+<tr><td class="nw">FR-15</td><td>place pictures on the canvas and copy them to other apps</td><td>1.5</td><td><span class="v ok">Feasible</span></td><td>One picture at a time is copied as a PNG in its original size. Not possible in 2.4 (DEF-02, fixed in 2.4.1)</td><td>T: copying PNG, JPEG and WebP, and pasting into Word; C: placing</td></tr>
 <tr><td class="nw">FR-16</td><td>import .uxf diagrams</td><td>2.1</td><td><span class="v lim">With limits</span></td><td>One way only. Unknown items are skipped and counted for the user</td><td>C</td></tr>
 <tr><td class="nw">FR-17</td><td>show and edit the diagram as text (Code panel)</td><td>1.1</td><td><span class="v lim">With limits</span></td><td>Covers shapes and connected lines. Comments, ink and path lines are not part of the text</td><td>C</td></tr>
 <tr><td class="nw">FR-18</td><td>offer colour themes, including a pure white canvas</td><td>1.0, 2.3</td><td><span class="v ok">Feasible</span></td><td>Six themes; the user's own colours stay in the file</td><td>T</td></tr>
@@ -128,9 +128,9 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <p>A macOS or Linux desktop app is possible in principle but not planned. The browser version is the way to use sUML there.</p>
 <h2 id="7-defects-found-in-24">7. Defects found in 2.4</h2>
 <div class="tw"><table><thead><tr><th scope="col">ID</th><th scope="col">Defect in 2.4</th><th scope="col">Effect for the user</th><th scope="col">Cause</th><th scope="col">Fix</th><th scope="col">State</th></tr></thead><tbody>
-<tr><td class="nw">DEF-01</td><td>The sequence text is missing from saved <code>.suml.json</code> files</td><td>After saving, closing and opening the file, the shapes are there but the Sequence writer shows the example text. The manual says the text is saved with the diagram</td><td><code>docJson()</code> does not write <code>seqSrc</code> and <code>seqAt</code>. Autosave does keep them, which hides the problem until the file is opened again</td><td><code>docJson()</code> writes both fields; <code>normalize()</code> already read them</td><td><strong>Fixed</strong>, not released</td></tr>
-<tr><td class="nw">DEF-02</td><td>Copying one picture does not reach other apps</td><td>Ctrl+C on a picture, then paste in another app, does not give the picture</td><td><code>onCopyEvent()</code> uses <code>fetch()</code> on the embedded picture, which <code>connect-src 'none'</code> blocks</td><td><code>picPng()</code> decodes the embedded data without <code>fetch()</code>; the policy is unchanged. A failed copy now shows a message</td><td><strong>Fixed</strong>, not released</td></tr>
-<tr><td class="nw">DEF-03</td><td>The open Sequence writer does not follow the tab</td><td>After switching tabs or opening a file, the writer still shows the text of the first tab. Build then puts that text into the wrong diagram</td><td><code>activate()</code> did not refresh the open panel</td><td><code>activate()</code> refreshes it. Text typed but not built stays with its tab (<code>seqTyped()</code>)</td><td><strong>Fixed</strong>, not released</td></tr>
+<tr><td class="nw">DEF-01</td><td>The sequence text is missing from saved <code>.suml.json</code> files</td><td>After saving, closing and opening the file, the shapes are there but the Sequence writer shows the example text. The manual says the text is saved with the diagram</td><td><code>docJson()</code> does not write <code>seqSrc</code> and <code>seqAt</code>. Autosave does keep them, which hides the problem until the file is opened again</td><td><code>docJson()</code> writes both fields; <code>normalize()</code> already read them</td><td><strong>Fixed</strong> in 2.4.1</td></tr>
+<tr><td class="nw">DEF-02</td><td>Copying one picture does not reach other apps</td><td>Ctrl+C on a picture, then paste in another app, does not give the picture</td><td><code>onCopyEvent()</code> uses <code>fetch()</code> on the embedded picture, which <code>connect-src 'none'</code> blocks</td><td><code>picPng()</code> decodes the embedded data without <code>fetch()</code>; the policy is unchanged. A failed copy now shows a message</td><td><strong>Fixed</strong> in 2.4.1</td></tr>
+<tr><td class="nw">DEF-03</td><td>The open Sequence writer does not follow the tab</td><td>After switching tabs or opening a file, the writer still shows the text of the first tab. Build then puts that text into the wrong diagram</td><td><code>activate()</code> did not refresh the open panel</td><td><code>activate()</code> refreshes it. Text typed but not built stays with its tab (<code>seqTyped()</code>)</td><td><strong>Fixed</strong> in 2.4.1</td></tr>
 </tbody></table></div>
 <p>All were reproduced and tested again after the fix, on 24 Dec 2026. Files saved by 2.2 to 2.4 have already lost their sequence text; the fix helps only files saved with the new version.</p>
 <h2 id="8-risks">8. Risks</h2>
@@ -151,6 +151,7 @@ figure{margin:20px 0 26px}figure img{display:block;width:100%;height:auto;border
 <tr><td>1.0</td><td>24 Dec 2026</td><td>First issue, based on sUML 2.4</td></tr>
 <tr><td>1.1</td><td>24 Dec 2026</td><td>DEF-01 and DEF-02 fixed, verdicts of FR-05 and FR-15 changed to feasible; document format changed to HTML</td></tr>
 <tr><td>1.2</td><td>24 Dec 2026</td><td>DEF-03 added and fixed</td></tr>
+<tr><td>1.3</td><td>24 Dec 2026</td><td>Baseline changed to 2.4.1</td></tr>
 </tbody></table></div>
 </main>
 </div>

@@ -1,5 +1,11 @@
 # sUML (simply handle IT UML) — release notes
 
+## Version 2.4.1
+- **Fix: the sequence text is saved in the file.** After you open a saved diagram, the Sequence writer shows its text again, ready to edit and rebuild. Files saved with 2.2 to 2.4 still open, but they don't contain the text.
+- **Fix: a copied picture can be pasted into other apps**, for example Word. Select one picture and press Ctrl+C. If the picture can't be copied, sUML now says so.
+- **Fix: the Sequence writer follows the open tab.** Before, it kept the text of the first tab, and Build could put it into the wrong diagram. Text you have typed but not built stays with its tab when you switch.
+- **Documents**: the feasibility record and the architecture / basic design are in the `docs` folder of the source.
+
 ## Version 2.4
 - **Lifelines: text box and line sized separately**. Drag the square handles to size the text box and the round handle at the bottom for the length of the line, or type both in Properties → *Text box & line* (also for several lifelines at once).
   - The box widens evenly on both sides, so the line and its messages stay in place. The box stops above the first message and the line can't get shorter than the last one.
